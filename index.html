@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORMA — Checklist per la costanza</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FORMA">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap');
+
+  :root {
+    --nero: #0A0A0A;
+    --antracite: #141414;
+    --grafite: #1E1E1E;
+    --bordo: #2A2A2A;
+    --grigio: #888;
+    --bianco: #F0EDE8;
+    --accent: #E8FF00;
+    --accent-dim: rgba(232,255,0,0.12);
+    --verde: #00E676;
+    --rosso: #FF3D3D;
+    --arancio: #FF6B00;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--nero);
+    color: var(--bianco);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+    padding: 0 0 80px 0;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--antracite);
+    border-bottom: 1px solid var(--bordo);
+    padding: 20px 24px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 32px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .claim {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--grigio);
+    margin-top: 2px;
+  }
+
+  .streak-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--grafite);
+    border: 1px solid var(--bordo);
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--grigio);
+    white-space: nowrap;
+  }
+
+  .streak-number {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  /* PROGRESS BAR */
+  .progress-section {
+    padding: 20px 24px 0;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .progress-label span {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--grigio);
+  }
+
+  .progress-label strong {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--accent);
+  }
+
+  .progress-bar-bg {
+    background: var(--grafite);
+    border-radius: 2px;
+    height: 4px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+
+  /* DATE NAV */
+  .date-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px 0;
+    gap: 12px;
+  }
+
+  .date-nav button {
+    background: var(--grafite);
+    border: 1px solid var(--bordo);
+    color: var(--bianco);
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s;
+  }
+
+  .date-nav button:hover { border-color: var(--accent); }
+
+  .date-display {
+    flex: 1;
+    text-align: center;
+  }
+
+  .date-day {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  .date-sub {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--grigio);
+    margin-top: 2px;
+  }
+
+  /* SEZIONI */
+  .section-block {
+    padding: 20px 24px 0;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--grigio);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-title::before {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 2px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* HABIT CARD */
+  .habit-card {
+    background: var(--grafite);
+    border: 1px solid var(--bordo);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .habit-card:active { transform: scale(0.99); }
+
+  .habit-card.done {
+    border-color: rgba(232,255,0,0.3);
+    background: rgba(232,255,0,0.05);
+  }
+
+  .habit-card.skipped {
+    opacity: 0.45;
+  }
+
+  .check-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--bordo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .habit-card.done .check-circle {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--nero);
+  }
+
+  .habit-info { flex: 1; }
+
+  .habit-name {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .habit-detail {
+    font-size: 12px;
+    color: var(--grigio);
+    margin-top: 2px;
+  }
+
+  .habit-freq {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: var(--antracite);
+    color: var(--grigio);
+    flex-shrink: 0;
+    border: 1px solid var(--bordo);
+  }
+
+  .habit-card.done .habit-freq {
+    background: var(--accent-dim);
+    color: var(--accent);
+    border-color: rgba(232,255,0,0.3);
+  }
+
+  /* WEEKLY DOTS */
+  .weekly-view {
+    padding: 20px 24px 0;
+  }
+
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .week-day {
+    text-align: center;
+  }
+
+  .week-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--grigio);
+    margin-bottom: 5px;
+  }
+
+  .week-dot {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 4px;
+    background: var(--grafite);
+    border: 1px solid var(--bordo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--grigio);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+  }
+
+  .week-dot.today { border-color: var(--accent); }
+  .week-dot.full { background: var(--accent); color: var(--nero); border-color: var(--accent); }
+  .week-dot.partial { background: var(--grafite); color: var(--accent); border-color: rgba(232,255,0,0.4); }
+  .week-dot.zero { background: var(--grafite); }
+  .week-dot.future { opacity: 0.3; }
+
+  /* MOTIVAZIONE */
+  .motivation-block {
+    margin: 20px 24px 0;
+    background: var(--accent-dim);
+    border: 1px solid rgba(232,255,0,0.2);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .motivation-icon {
+    font-size: 20px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .motivation-text {
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(240,237,232,0.85);
+    font-style: italic;
+  }
+
+  .motivation-author {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: 4px;
+    font-style: normal;
+  }
+
+  /* STATS BOTTOM */
+  .stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    padding: 20px 24px 0;
+  }
+
+  .stat-cell {
+    background: var(--grafite);
+    border: 1px solid var(--bordo);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    color: var(--bianco);
+    line-height: 1;
+  }
+
+  .stat-num.accent { color: var(--accent); }
+  .stat-num.verde { color: var(--verde); }
+
+  .stat-lbl {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--grigio);
+    margin-top: 4px;
+  }
+
+  /* RESET / NOTE */
+  .footer-actions {
+    display: flex;
+    gap: 8px;
+    padding: 20px 24px 0;
+  }
+
+  .btn {
+    flex: 1;
+    background: var(--grafite);
+    border: 1px solid var(--bordo);
+    color: var(--grigio);
+    padding: 12px;
+    border-radius: 6px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn:hover { border-color: var(--accent); color: var(--bianco); }
+
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--nero);
+    font-weight: 700;
+  }
+
+  .btn.primary:hover { opacity: 0.9; }
+
+  /* TAGLINE DICEMBRE */
+  .december-target {
+    margin: 20px 24px 0;
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--grigio);
+  }
+
+  .december-target strong {
+    color: var(--accent);
+    font-weight: 900;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--accent);
+    color: var(--nero);
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: transform 0.3s ease;
+    z-index: 999;
+    pointer-events: none;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">FORMA</div>
+    <div class="claim">La costanza è il talento</div>
+  </div>
+  <div class="streak-badge">
+    🔥 <span><span class="streak-number" id="streakNum">0</span><br>giorni</span>
+  </div>
+</header>
+
+<!-- PROGRESS TO DECEMBER -->
+<div class="progress-section">
+  <div class="progress-label">
+    <span>Percorso verso Dicembre</span>
+    <strong id="progressPct">0%</strong>
+  </div>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+  </div>
+</div>
+
+<!-- DATE NAV -->
+<div class="date-nav">
+  <button id="prevDay">‹</button>
+  <div class="date-display">
+    <div class="date-day" id="dateDay">—</div>
+    <div class="date-sub" id="dateSub">—</div>
+  </div>
+  <button id="nextDay">›</button>
+</div>
+
+<!-- MOTIVAZIONE -->
+<div class="motivation-block">
+  <div class="motivation-icon">💬</div>
+  <div>
+    <div class="motivation-text" id="motivationText">Caricamento...</div>
+    <div class="motivation-author" id="motivationAuthor">—</div>
+  </div>
+</div>
+
+<!-- SEZIONE: CORPO -->
+<div class="section-block">
+  <div class="section-title">Corpo & Movimento</div>
+  <!-- habits injected here -->
+</div>
+
+<!-- SEZIONE: ALIMENTAZIONE -->
+<div class="section-block">
+  <div class="section-title">Alimentazione</div>
+</div>
+
+<!-- SEZIONE: MENTE -->
+<div class="section-block">
+  <div class="section-title">Mente & Recupero</div>
+</div>
+
+<!-- SEZIONE: ABITUDINI BASE -->
+<div class="section-block">
+  <div class="section-title">Abitudini Base</div>
+</div>
+
+<!-- WEEKLY VIEW -->
+<div class="weekly-view">
+  <div class="section-title">Questa settimana</div>
+  <div class="week-grid" id="weekGrid"></div>
+</div>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat-cell">
+    <div class="stat-num accent" id="statToday">0</div>
+    <div class="stat-lbl">Oggi</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num verde" id="statStreak">0</div>
+    <div class="stat-lbl">Streak</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num" id="statTotal">0</div>
+    <div class="stat-lbl">Check totali</div>
+  </div>
+</div>
+
+<!-- DECEMBER -->
+<div class="december-target">
+  Obiettivo: <strong>Dicembre 2026</strong> — Versione migliore di te
+</div>
+
+<!-- AZIONI -->
+<div class="footer-actions">
+  <button class="btn" onclick="resetDay()">Reset giorno</button>
+  <button class="btn primary" onclick="completeAll()">Tutto fatto ✓</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const HABITS = [
+  // CORPO
+  { id: 'allenamento', section: 0, name: 'Allenamento', detail: 'Calisthenics, palestra o outdoor — min 30 min', freq: '5×/sett', days: [1,2,3,5,6] },
+  { id: 'camminata', section: 0, name: 'Camminata attiva', detail: '7.000+ passi o 20 min fuori', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
+  { id: 'stretching', section: 0, name: 'Mobilità / stretching', detail: '10 min al mattino o post-allenamento', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
+  { id: 'scale', section: 0, name: 'Scala, mai ascensore', detail: 'Regola fissa, ogni giorno', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
+
+  // ALIMENTAZIONE
+  { id: 'colazione', section: 1, name: 'Colazione proteica', detail: 'Uova, yogurt greco, o equivalente', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
+  { id: 'acqua', section: 1, name: '2L di acqua', detail: 'Bottiglia da tracciare durante il giorno', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
+  { id: 'no_junk', section: 1, name: 'Niente junk food', detail: 'Snack processati, fritti, dolci industriali', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
+  { id: 'verdure', section: 1, name: 'Verdura a pranzo o cena', detail: 'Almeno un pasto con verdure fresche', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
+
+  // MENTE
+  { id: 'sonno', section: 2, name: 'Dormire 7–8 ore', detail: 'Spegni lo schermo 30 min prima del letto', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
+  { id: 'lettura', section: 2, name: '15 min di lettura', detail: 'Non scrolling — libro, articolo, saggistica', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
+  { id: 'no_screen', section: 2, name: 'Niente social la mattina', detail: 'Prima ora del giorno senza feed', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
+  { id: 'recovery', section: 2, name: 'Giorno di recupero attivo', detail: 'Camminata, respirazione, niente pressione', freq: '2×/sett', days: [0,4] },
+
+  // BASE
+  { id: 'sveglia', section: 3, name: 'Sveglia alla stessa ora', detail: 'Ritmo circadiano = base di tutto', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
+  { id: 'pianifica', section: 3, name: 'Pianifica il giorno (2 min)', detail: 'Tre priorità scritte la mattina', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
+  { id: 'pesa', section: 3, name: 'Pesati (check mensile)', detail: 'Non ossessione — solo monitoraggio', freq: '1×/sett', days: [1] },
+];
+
+const MOTIVAZIONI = [
+  { text: "Non cercare la motivazione. Costruisci la disciplina — quella non scappa.", author: "— Regime" },
+  { text: "Ogni giorno che chiudi bene è una versione di te che non torna indietro.", author: "— Costanza" },
+  { text: "Non devi sentirti bene per iniziare. Devi iniziare per sentirti bene.", author: "— Metodo" },
+  { text: "Il corpo risponde. Sempre. Dagli un motivo per farlo.", author: "— Biologia" },
+  { text: "Dicembre arriva comunque. La domanda è: chi sarai?", author: "— Obiettivo" },
+  { text: "Una cattiva sessione è infinitamente meglio di nessuna sessione.", author: "— Processo" },
+  { text: "Il tuo unico avversario è la versione di ieri.", author: "— Benchmark" },
+];
+
+const SECTION_LABELS = ['Corpo & Movimento', 'Alimentazione', 'Mente & Recupero', 'Abitudini Base'];
+const DAYS_IT = ['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
+const MONTHS_IT = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+
+// ============================================================
+// STATE
+// ============================================================
+let currentDate = new Date();
+currentDate.setHours(0,0,0,0);
+
+function dateKey(d) {
+  return d.toISOString().split('T')[0];
+}
+
+function getState() {
+  try { return JSON.parse(localStorage.getItem('forma_state') || '{}'); } catch { return {}; }
+}
+
+function saveState(s) {
+  localStorage.setItem('forma_state', JSON.stringify(s));
+}
+
+function getDayData(date) {
+  const s = getState();
+  return s[dateKey(date)] || {};
+}
+
+function setHabit(date, id, val) {
+  const s = getState();
+  const k = dateKey(date);
+  if (!s[k]) s[k] = {};
+  s[k][id] = val;
+  saveState(s);
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+function render() {
+  renderHeader();
+  renderSections();
+  renderWeek();
+  renderStats();
+  renderMotivation();
+  renderProgress();
+}
+
+function renderHeader() {
+  const d = currentDate;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const isToday = d.getTime() === today.getTime();
+  const diff = Math.round((d - today) / 86400000);
+
+  let label;
+  if (isToday) label = 'Oggi';
+  else if (diff === -1) label = 'Ieri';
+  else if (diff === 1) label = 'Domani';
+  else label = DAYS_IT[d.getDay()];
+
+  document.getElementById('dateDay').textContent = `${label}, ${d.getDate()} ${MONTHS_IT[d.getMonth()]}`;
+  document.getElementById('dateSub').textContent = `${d.getFullYear()} — settimana ${getWeekNum(d)}`;
+}
+
+function renderSections() {
+  const sectionEls = document.querySelectorAll('.section-block');
+  const dayData = getDayData(currentDate);
+  const dow = currentDate.getDay();
+
+  sectionEls.forEach((el, idx) => {
+    // Remove existing cards
+    el.querySelectorAll('.habit-card').forEach(c => c.remove());
+
+    const relevant = HABITS.filter(h => h.section === idx && h.days.includes(dow));
+
+    relevant.forEach(h => {
+      const done = !!dayData[h.id];
+      const card = document.createElement('div');
+      card.className = `habit-card${done ? ' done' : ''}`;
+      card.innerHTML = `
+        <div class="check-circle">${done ? '✓' : ''}</div>
+        <div class="habit-info">
+          <div class="habit-name">${h.name}</div>
+          <div class="habit-detail">${h.detail}</div>
+        </div>
+        <div class="habit-freq">${h.freq}</div>
+      `;
+      card.addEventListener('click', () => toggleHabit(h.id));
+      el.appendChild(card);
+    });
+
+    if (relevant.length === 0) {
+      const rest = document.createElement('div');
+      rest.style.cssText = 'font-size:13px;color:var(--grigio);padding:8px 0;font-style:italic;';
+      rest.textContent = 'Nessun impegno programmato oggi per questa area.';
+      el.appendChild(rest);
+    }
+  });
+}
+
+function renderWeek() {
+  const grid = document.getElementById('weekGrid');
+  grid.innerHTML = '';
+  const today = new Date(); today.setHours(0,0,0,0);
+  const dow = today.getDay();
+  const monday = new Date(today);
+  monday.setDate(today.getDate() - ((dow + 6) % 7));
+
+  const state = getState();
+
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    const k = dateKey(d);
+    const isFuture = d > today;
+    const isToday2 = d.getTime() === today.getTime();
+    const dayDow = d.getDay();
+
+    const relevantToday = HABITS.filter(h => h.days.includes(dayDow));
+    const done = state[k] ? Object.values(state[k]).filter(Boolean).length : 0;
+    const total = relevantToday.length;
+    const pct = total > 0 ? done / total : 0;
+
+    let cls = 'week-dot';
+    if (isToday2) cls += ' today';
+    else if (isFuture) cls += ' future';
+    else if (pct === 1) cls += ' full';
+    else if (pct > 0) cls += ' partial';
+    else cls += ' zero';
+
+    const el = document.createElement('div');
+    el.className = 'week-day';
+    el.innerHTML = `
+      <div class="week-label">${DAYS_IT[d.getDay()]}</div>
+      <div class="${cls}">${isFuture ? '' : (pct === 1 ? '✓' : done > 0 ? done : '·')}</div>
+    `;
+    grid.appendChild(el);
+  }
+}
+
+function renderStats() {
+  const dow = currentDate.getDay();
+  const dayData = getDayData(currentDate);
+  const relevant = HABITS.filter(h => h.days.includes(dow));
+  const done = relevant.filter(h => !!dayData[h.id]).length;
+  document.getElementById('statToday').textContent = `${done}/${relevant.length}`;
+
+  const streak = calcStreak();
+  document.getElementById('statStreak').textContent = streak;
+  document.getElementById('streakNum').textContent = streak;
+
+  const state = getState();
+  let total = 0;
+  Object.values(state).forEach(d => Object.values(d).forEach(v => { if(v) total++; }));
+  document.getElementById('statTotal').textContent = total;
+}
+
+function renderMotivation() {
+  const idx = Math.floor(Date.now() / 86400000) % MOTIVAZIONI.length;
+  const m = MOTIVAZIONI[idx];
+  document.getElementById('motivationText').textContent = m.text;
+  document.getElementById('motivationAuthor').textContent = m.author;
+}
+
+function renderProgress() {
+  const start = new Date('2026-06-10');
+  const end = new Date('2026-12-31');
+  const now = new Date();
+  const pct = Math.min(100, Math.max(0, Math.round(((now - start) / (end - start)) * 100)));
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+// ============================================================
+// LOGIC
+// ============================================================
+function toggleHabit(id) {
+  const dayData = getDayData(currentDate);
+  const newVal = !dayData[id];
+  setHabit(currentDate, id, newVal);
+  render();
+  if (newVal) showToast('✓ fatto');
+}
+
+function resetDay() {
+  const s = getState();
+  s[dateKey(currentDate)] = {};
+  saveState(s);
+  render();
+  showToast('reset giorno');
+}
+
+function completeAll() {
+  const dow = currentDate.getDay();
+  const relevant = HABITS.filter(h => h.days.includes(dow));
+  const s = getState();
+  const k = dateKey(currentDate);
+  if (!s[k]) s[k] = {};
+  relevant.forEach(h => { s[k][h.id] = true; });
+  saveState(s);
+  render();
+  showToast('🔥 giornata perfetta!');
+}
+
+function calcStreak() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const state = getState();
+  let streak = 0;
+  let d = new Date(today);
+
+  while (true) {
+    const k = dateKey(d);
+    const dow = d.getDay();
+    const relevant = HABITS.filter(h => h.days.includes(dow));
+    if (relevant.length === 0) { d.setDate(d.getDate() - 1); continue; }
+    const dayData = state[k] || {};
+    const done = relevant.filter(h => !!dayData[h.id]).length;
+    if (done / relevant.length >= 0.7) {
+      streak++;
+      d.setDate(d.getDate() - 1);
+    } else break;
+    if (streak > 200) break;
+  }
+  return streak;
+}
+
+function getWeekNum(d) {
+  const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  date.setUTCDate(date.getUTCDate() + 4 - (date.getUTCDay() || 7));
+  const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+  return Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+// ============================================================
+// EVENTS
+// ============================================================
+document.getElementById('prevDay').addEventListener('click', () => {
+  currentDate.setDate(currentDate.getDate() - 1);
+  render();
+});
+
+document.getElementById('nextDay').addEventListener('click', () => {
+  const today = new Date(); today.setHours(0,0,0,0);
+  if (currentDate < today) {
+    currentDate.setDate(currentDate.getDate() + 1);
+    render();
+  }
+});
+
+// ============================================================
+// INIT
+// ============================================================
+render();
+
+// Register Service Worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js')
+      .then(() => console.log('SW registered'))
+      .catch(e => console.log('SW error:', e));
+  });
+}
+</script>
+</body>
+</html>
