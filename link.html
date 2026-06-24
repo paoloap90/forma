@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORMA — Link</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap');
+
+  :root {
+    --nero: #0A0A0A;
+    --antracite: #141414;
+    --grafite: #1E1E1E;
+    --bordo: #2A2A2A;
+    --grigio: #888;
+    --bianco: #F0EDE8;
+    --accent: #E8FF00;
+    --accent-dim: rgba(232,255,0,0.12);
+    --verde: #00E676;
+    --rosso: #FF3D3D;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--nero);
+    color: var(--bianco);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 24px 64px;
+  }
+
+  /* PITTOGRAMMA */
+  .pictogram {
+    width: 96px;
+    height: 96px;
+    background: var(--accent);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+  }
+
+  .pictogram svg {
+    width: 56px;
+    height: 56px;
+  }
+
+  .brand-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 36px;
+    letter-spacing: 6px;
+    color: var(--accent);
+    line-height: 1;
+    text-align: center;
+  }
+
+  .brand-claim {
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--grigio);
+    margin-top: 6px;
+    text-align: center;
+  }
+
+  /* SEPARATORE */
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: var(--bordo);
+    margin: 32px 0;
+  }
+
+  /* BOTTONI */
+  .links-container {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .link-btn {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    background: var(--grafite);
+    border: 1px solid var(--bordo);
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--bianco);
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  .link-btn:hover, .link-btn:focus {
+    border-color: var(--accent);
+    outline: none;
+  }
+
+  .link-btn:active { transform: scale(0.99); }
+
+  .link-btn.primary {
+    background: var(--accent-dim);
+    border-color: rgba(232,255,0,0.3);
+  }
+
+  .btn-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--antracite);
+    border: 1px solid var(--bordo);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+
+  .link-btn.primary .btn-icon {
+    background: rgba(232,255,0,0.1);
+    border-color: rgba(232,255,0,0.25);
+  }
+
+  .btn-text { flex: 1; }
+
+  .btn-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  .link-btn.primary .btn-label { color: var(--accent); }
+
+  .btn-sub {
+    font-size: 12px;
+    color: var(--grigio);
+    margin-top: 2px;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-arrow {
+    font-size: 18px;
+    color: var(--grigio);
+    flex-shrink: 0;
+  }
+
+  .link-btn.primary .btn-arrow { color: var(--accent); }
+
+  /* PANNELLO SEDE */
+  .panel {
+    display: none;
+    width: 100%;
+    max-width: 420px;
+    background: var(--grafite);
+    border: 1px solid var(--bordo);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: -4px;
+  }
+
+  .panel.open { display: block; }
+
+  .panel-inner {
+    padding: 20px;
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .panel-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--grigio);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .panel-title::before {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .panel-close {
+    background: none;
+    border: none;
+    color: var(--grigio);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+  }
+
+  .sede-card {
+    background: var(--antracite);
+    border: 1px solid var(--bordo);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 8px;
+  }
+
+  .sede-card.nearest {
+    border-color: rgba(232,255,0,0.35);
+    background: var(--accent-dim);
+  }
+
+  .sede-badge {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(232,255,0,0.15);
+    border: 1px solid rgba(232,255,0,0.3);
+    border-radius: 3px;
+    padding: 2px 8px;
+    margin-bottom: 8px;
+  }
+
+  .sede-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+
+  .sede-address {
+    font-size: 13px;
+    color: var(--grigio);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  .sede-distance {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    color: var(--verde);
+    margin-top: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .sede-contacts {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .contact-row a {
+    color: var(--bianco);
+    text-decoration: none;
+  }
+
+  .contact-row a:hover { color: var(--accent); }
+
+  .contact-icon {
+    width: 28px;
+    height: 28px;
+    background: var(--grafite);
+    border: 1px solid var(--bordo);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .loading-state {
+    text-align: center;
+    padding: 24px;
+    color: var(--grigio);
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  .loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--bordo);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: 10px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* PANNELLO CONTATTI */
+  .social-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .social-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--antracite);
+    border: 1px solid var(--bordo);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--bianco);
+    font-size: 13px;
+    font-weight: 500;
+    transition: border-color 0.2s;
+  }
+
+  .social-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .social-icon { font-size: 18px; flex-shrink: 0; }
+
+  .contacts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* HOME LINK */
+  .home-link {
+    margin-top: 32px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--grigio);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+
+  .home-link:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- PITTOGRAMMA -->
+<div class="pictogram">
+  <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- F stilizzata / figura umana in movimento -->
+    <rect x="10" y="8" width="6" height="40" rx="3" fill="#0A0A0A"/>
+    <rect x="10" y="8" width="28" height="6" rx="3" fill="#0A0A0A"/>
+    <rect x="10" y="25" width="22" height="6" rx="3" fill="#0A0A0A"/>
+    <circle cx="42" cy="14" r="6" fill="#0A0A0A"/>
+    <path d="M36 22 Q46 26 44 38 L40 48 M44 38 L48 48" stroke="#0A0A0A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </svg>
+</div>
+
+<div class="brand-name">FORMA</div>
+<div class="brand-claim">La costanza è il talento</div>
+
+<div class="divider"></div>
+
+<div class="links-container">
+
+  <!-- 1. COMPANY PROFILE -->
+  <a class="link-btn primary" href="company-profile.pdf" download id="btnProfile">
+    <div class="btn-icon">📄</div>
+    <div class="btn-text">
+      <div class="btn-label">Company Profile</div>
+      <div class="btn-sub">Scarica la presentazione aziendale</div>
+    </div>
+    <div class="btn-arrow">↓</div>
+  </a>
+
+  <!-- 2. TROVA SEDE -->
+  <div class="link-btn" id="btnSede" onclick="toggleSede()" role="button" tabindex="0">
+    <div class="btn-icon">📍</div>
+    <div class="btn-text">
+      <div class="btn-label">Trova la sede più vicina</div>
+      <div class="btn-sub">Geolocalizzazione automatica</div>
+    </div>
+    <div class="btn-arrow" id="arrowSede">›</div>
+  </div>
+
+  <!-- PANNELLO SEDI -->
+  <div class="panel" id="panelSede">
+    <div class="panel-inner">
+      <div class="panel-header">
+        <div class="panel-title">Sedi FORMA</div>
+        <button class="panel-close" onclick="toggleSede()">✕</button>
+      </div>
+      <div id="sedeContent">
+        <div class="loading-state">
+          <div class="loading-spinner"></div><br>Ricerca posizione in corso…
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. CONTATTI & SOCIAL -->
+  <div class="link-btn" id="btnContatti" onclick="toggleContatti()" role="button" tabindex="0">
+    <div class="btn-icon">✉️</div>
+    <div class="btn-text">
+      <div class="btn-label">Contatti & Social</div>
+      <div class="btn-sub">Email, telefono e profili social</div>
+    </div>
+    <div class="btn-arrow" id="arrowContatti">›</div>
+  </div>
+
+  <!-- PANNELLO CONTATTI -->
+  <div class="panel" id="panelContatti">
+    <div class="panel-inner">
+      <div class="panel-header">
+        <div class="panel-title">Contatti generali</div>
+        <button class="panel-close" onclick="toggleContatti()">✕</button>
+      </div>
+      <div class="contacts-list">
+        <div class="contact-row">
+          <div class="contact-icon">📧</div>
+          <a href="mailto:info@forma.it">info@forma.it</a>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📞</div>
+          <a href="tel:+390212345678">+39 02 1234 5678</a>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">🌐</div>
+          <a href="https://www.forma.it" target="_blank" rel="noopener">www.forma.it</a>
+        </div>
+      </div>
+
+      <div class="panel-title" style="margin-top:20px;margin-bottom:12px;">Social Network</div>
+      <div class="social-grid">
+        <a class="social-btn" href="https://instagram.com/forma" target="_blank" rel="noopener">
+          <span class="social-icon">📸</span> Instagram
+        </a>
+        <a class="social-btn" href="https://linkedin.com/company/forma" target="_blank" rel="noopener">
+          <span class="social-icon">💼</span> LinkedIn
+        </a>
+        <a class="social-btn" href="https://facebook.com/forma" target="_blank" rel="noopener">
+          <span class="social-icon">📘</span> Facebook
+        </a>
+        <a class="social-btn" href="https://tiktok.com/@forma" target="_blank" rel="noopener">
+          <span class="social-icon">🎵</span> TikTok
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- 4. TORNA ALLA HOME -->
+<a class="home-link" href="index.html">
+  ← Torna alla Home
+</a>
+
+<script>
+// ============================================================
+// SEDI — sostituisci con i dati reali
+// ============================================================
+const SEDI = [
+  {
+    id: 'milano',
+    name: 'Milano Centro',
+    address: 'Via Brera 14, 20121 Milano MI',
+    lat: 45.4714,
+    lon: 9.1872,
+    telefono: '+39 02 1234 5678',
+    email: 'milano@forma.it',
+    orari: 'Lun–Ven 07:00–21:00 · Sab 08:00–18:00',
+    maps: 'https://maps.google.com/?q=Via+Brera+14+Milano',
+  },
+  {
+    id: 'roma',
+    name: 'Roma Prati',
+    address: 'Via Cola di Rienzo 88, 00192 Roma RM',
+    lat: 41.9074,
+    lon: 12.4660,
+    telefono: '+39 06 9876 5432',
+    email: 'roma@forma.it',
+    orari: 'Lun–Ven 07:00–21:00 · Sab 08:00–18:00',
+    maps: 'https://maps.google.com/?q=Via+Cola+di+Rienzo+88+Roma',
+  },
+  {
+    id: 'torino',
+    name: 'Torino Lingotto',
+    address: 'Via Nizza 262, 10126 Torino TO',
+    lat: 45.0334,
+    lon: 7.6703,
+    telefono: '+39 011 2233 445',
+    email: 'torino@forma.it',
+    orari: 'Lun–Ven 07:00–21:00 · Sab 08:00–18:00',
+    maps: 'https://maps.google.com/?q=Via+Nizza+262+Torino',
+  },
+  {
+    id: 'bologna',
+    name: 'Bologna Centro',
+    address: 'Via Indipendenza 23, 40121 Bologna BO',
+    lat: 44.4981,
+    lon: 11.3469,
+    telefono: '+39 051 3344 556',
+    email: 'bologna@forma.it',
+    orari: 'Lun–Ven 07:30–20:30 · Sab 09:00–17:00',
+    maps: 'https://maps.google.com/?q=Via+Indipendenza+23+Bologna',
+  },
+];
+
+// ============================================================
+// UTILS
+// ============================================================
+function haversine(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+
+function formatDist(km) {
+  if (km < 1) return `${Math.round(km * 1000)} m`;
+  return `${km.toFixed(1)} km`;
+}
+
+function buildSedeHTML(sede, isNearest, dist) {
+  const distHTML = dist != null
+    ? `<div class="sede-distance">✦ ${formatDist(dist)} da te</div>`
+    : '';
+  const badgeHTML = isNearest ? '<div class="sede-badge">Più vicina</div>' : '';
+  return `
+    <div class="sede-card ${isNearest ? 'nearest' : ''}">
+      ${badgeHTML}
+      <div class="sede-name">${sede.name}</div>
+      <div class="sede-address">${sede.address}</div>
+      ${distHTML}
+      <div class="sede-contacts">
+        <div class="contact-row">
+          <div class="contact-icon">📞</div>
+          <a href="tel:${sede.telefono.replace(/\s/g,'')}">${sede.telefono}</a>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📧</div>
+          <a href="mailto:${sede.email}">${sede.email}</a>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">🕐</div>
+          <span style="color:var(--grigio)">${sede.orari}</span>
+        </div>
+        <div class="contact-row" style="margin-top:4px">
+          <a href="${sede.maps}" target="_blank" rel="noopener"
+             style="display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--antracite);border:1px solid var(--bordo);border-radius:6px;text-decoration:none;color:var(--bianco);font-size:13px;font-weight:600;letter-spacing:1px;width:100%;justify-content:center;">
+            Apri in Maps →
+          </a>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// PANNELLO SEDE
+// ============================================================
+let sedeLoaded = false;
+
+function toggleSede() {
+  const panel = document.getElementById('panelSede');
+  const arrow = document.getElementById('arrowSede');
+  const isOpen = panel.classList.contains('open');
+
+  if (isOpen) {
+    panel.classList.remove('open');
+    arrow.textContent = '›';
+  } else {
+    panel.classList.add('open');
+    arrow.textContent = '↓';
+    if (!sedeLoaded) loadSedi();
+  }
+}
+
+function loadSedi() {
+  sedeLoaded = true;
+  if (!navigator.geolocation) {
+    renderSediNoGeo();
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    pos => renderSediConGeo(pos.coords.latitude, pos.coords.longitude),
+    () => renderSediNoGeo(),
+    { timeout: 8000, maximumAge: 60000 }
+  );
+}
+
+function renderSediConGeo(userLat, userLon) {
+  const withDist = SEDI.map(s => ({
+    ...s,
+    dist: haversine(userLat, userLon, s.lat, s.lon)
+  })).sort((a, b) => a.dist - b.dist);
+
+  const html = withDist.map((s, i) => buildSedeHTML(s, i === 0, s.dist)).join('');
+  document.getElementById('sedeContent').innerHTML = html;
+}
+
+function renderSediNoGeo() {
+  const html = `
+    <div style="font-size:12px;color:var(--grigio);margin-bottom:12px;padding:10px;background:var(--antracite);border-radius:6px;border:1px solid var(--bordo);">
+      Geolocalizzazione non disponibile — elenco completo delle sedi
+    </div>
+    ${SEDI.map(s => buildSedeHTML(s, false, null)).join('')}
+  `;
+  document.getElementById('sedeContent').innerHTML = html;
+}
+
+// ============================================================
+// PANNELLO CONTATTI
+// ============================================================
+function toggleContatti() {
+  const panel = document.getElementById('panelContatti');
+  const arrow = document.getElementById('arrowContatti');
+  const isOpen = panel.classList.contains('open');
+
+  if (isOpen) {
+    panel.classList.remove('open');
+    arrow.textContent = '›';
+  } else {
+    panel.classList.add('open');
+    arrow.textContent = '↓';
+  }
+}
+
+// Keyboard accessibility
+document.getElementById('btnSede').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleSede(); }
+});
+document.getElementById('btnContatti').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleContatti(); }
+});
+</script>
+</body>
+</html>
