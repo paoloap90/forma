@@ -2,881 +2,833 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FORMA — Checklist per la costanza</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0A0A0A">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="FORMA">
-<link rel="apple-touch-icon" href="icon-192.png">
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap');
-
-  :root {
-    --nero: #0A0A0A;
-    --antracite: #141414;
-    --grafite: #1E1E1E;
-    --bordo: #2A2A2A;
-    --grigio: #888;
-    --bianco: #F0EDE8;
-    --accent: #E8FF00;
-    --accent-dim: rgba(232,255,0,0.12);
-    --verde: #00E676;
-    --rosso: #FF3D3D;
-    --arancio: #FF6B00;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    background: var(--nero);
-    color: var(--bianco);
-    font-family: 'Barlow', sans-serif;
-    min-height: 100vh;
-    padding: 0 0 80px 0;
-  }
-
-  /* HEADER */
-  header {
-    background: var(--antracite);
-    border-bottom: 1px solid var(--bordo);
-    padding: 20px 24px 16px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .logo {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 32px;
-    letter-spacing: 4px;
-    color: var(--accent);
-    line-height: 1;
-  }
-
-  .claim {
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--grigio);
-    margin-top: 2px;
-  }
-
-  .streak-badge {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--grafite);
-    border: 1px solid var(--bordo);
-    border-radius: 6px;
-    padding: 8px 14px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 13px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--grigio);
-    white-space: nowrap;
-  }
-
-  .streak-number {
-    font-size: 22px;
-    font-weight: 900;
-    color: var(--accent);
-    line-height: 1;
-  }
-
-  /* PROGRESS BAR */
-  .progress-section {
-    padding: 20px 24px 0;
-  }
-
-  .progress-label {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-  }
-
-  .progress-label span {
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--grigio);
-  }
-
-  .progress-label strong {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 18px;
-    font-weight: 900;
-    color: var(--accent);
-  }
-
-  .progress-bar-bg {
-    background: var(--grafite);
-    border-radius: 2px;
-    height: 4px;
-    overflow: hidden;
-  }
-
-  .progress-bar-fill {
-    height: 100%;
-    background: var(--accent);
-    border-radius: 2px;
-    transition: width 0.5s ease;
-  }
-
-  /* DATE NAV */
-  .date-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px 24px 0;
-    gap: 12px;
-  }
-
-  .date-nav button {
-    background: var(--grafite);
-    border: 1px solid var(--bordo);
-    color: var(--bianco);
-    width: 36px;
-    height: 36px;
-    border-radius: 4px;
-    font-size: 18px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: border-color 0.2s;
-  }
-
-  .date-nav button:hover { border-color: var(--accent); }
-
-  .date-display {
-    flex: 1;
-    text-align: center;
-  }
-
-  .date-day {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 22px;
-    letter-spacing: 1px;
-    line-height: 1;
-  }
-
-  .date-sub {
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--grigio);
-    margin-top: 2px;
-  }
-
-  /* SEZIONI */
-  .section-block {
-    padding: 20px 24px 0;
-  }
-
-  .section-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 13px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--grigio);
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .section-title::before {
-    content: '';
-    display: inline-block;
-    width: 14px;
-    height: 2px;
-    background: var(--accent);
-    flex-shrink: 0;
-  }
-
-  /* HABIT CARD */
-  .habit-card {
-    background: var(--grafite);
-    border: 1px solid var(--bordo);
-    border-radius: 8px;
-    padding: 14px 16px;
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    cursor: pointer;
-    transition: border-color 0.2s, background 0.2s;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .habit-card:active { transform: scale(0.99); }
-
-  .habit-card.done {
-    border-color: rgba(232,255,0,0.3);
-    background: rgba(232,255,0,0.05);
-  }
-
-  .habit-card.skipped {
-    opacity: 0.45;
-  }
-
-  .check-circle {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    border: 2px solid var(--bordo);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-size: 13px;
-    transition: background 0.2s, border-color 0.2s;
-  }
-
-  .habit-card.done .check-circle {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--nero);
-  }
-
-  .habit-info { flex: 1; }
-
-  .habit-name {
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.2;
-  }
-
-  .habit-detail {
-    font-size: 12px;
-    color: var(--grigio);
-    margin-top: 2px;
-  }
-
-  .habit-freq {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 11px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 3px 8px;
-    border-radius: 3px;
-    background: var(--antracite);
-    color: var(--grigio);
-    flex-shrink: 0;
-    border: 1px solid var(--bordo);
-  }
-
-  .habit-card.done .habit-freq {
-    background: var(--accent-dim);
-    color: var(--accent);
-    border-color: rgba(232,255,0,0.3);
-  }
-
-  /* WEEKLY DOTS */
-  .weekly-view {
-    padding: 20px 24px 0;
-  }
-
-  .week-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 6px;
-    margin-top: 10px;
-  }
-
-  .week-day {
-    text-align: center;
-  }
-
-  .week-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 11px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--grigio);
-    margin-bottom: 5px;
-  }
-
-  .week-dot {
-    width: 100%;
-    aspect-ratio: 1;
-    border-radius: 4px;
-    background: var(--grafite);
-    border: 1px solid var(--bordo);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    color: var(--grigio);
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-  }
-
-  .week-dot.today { border-color: var(--accent); }
-  .week-dot.full { background: var(--accent); color: var(--nero); border-color: var(--accent); }
-  .week-dot.partial { background: var(--grafite); color: var(--accent); border-color: rgba(232,255,0,0.4); }
-  .week-dot.zero { background: var(--grafite); }
-  .week-dot.future { opacity: 0.3; }
-
-  /* MOTIVAZIONE */
-  .motivation-block {
-    margin: 20px 24px 0;
-    background: var(--accent-dim);
-    border: 1px solid rgba(232,255,0,0.2);
-    border-radius: 8px;
-    padding: 14px 16px;
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-  }
-
-  .motivation-icon {
-    font-size: 20px;
-    line-height: 1;
-    flex-shrink: 0;
-  }
-
-  .motivation-text {
-    font-size: 13px;
-    line-height: 1.5;
-    color: rgba(240,237,232,0.85);
-    font-style: italic;
-  }
-
-  .motivation-author {
-    font-size: 11px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-top: 4px;
-    font-style: normal;
-  }
-
-  /* STATS BOTTOM */
-  .stats-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 8px;
-    padding: 20px 24px 0;
-  }
-
-  .stat-cell {
-    background: var(--grafite);
-    border: 1px solid var(--bordo);
-    border-radius: 8px;
-    padding: 12px;
-    text-align: center;
-  }
-
-  .stat-num {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 28px;
-    color: var(--bianco);
-    line-height: 1;
-  }
-
-  .stat-num.accent { color: var(--accent); }
-  .stat-num.verde { color: var(--verde); }
-
-  .stat-lbl {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--grigio);
-    margin-top: 4px;
-  }
-
-  /* RESET / NOTE */
-  .footer-actions {
-    display: flex;
-    gap: 8px;
-    padding: 20px 24px 0;
-  }
-
-  .btn {
-    flex: 1;
-    background: var(--grafite);
-    border: 1px solid var(--bordo);
-    color: var(--grigio);
-    padding: 12px;
-    border-radius: 6px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: border-color 0.2s, color 0.2s;
-  }
-
-  .btn:hover { border-color: var(--accent); color: var(--bianco); }
-
-  .btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--nero);
-    font-weight: 700;
-  }
-
-  .btn.primary:hover { opacity: 0.9; }
-
-  /* TAGLINE DICEMBRE */
-  .december-target {
-    margin: 20px 24px 0;
-    text-align: center;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--grigio);
-  }
-
-  .december-target strong {
-    color: var(--accent);
-    font-weight: 900;
-  }
-
-  /* Toast */
-  .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(80px);
-    background: var(--accent);
-    color: var(--nero);
-    padding: 10px 20px;
-    border-radius: 6px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 14px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    transition: transform 0.3s ease;
-    z-index: 999;
-    pointer-events: none;
-  }
-
-  .toast.show { transform: translateX(-50%) translateY(0); }
-
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punti Cardinali For Work — App centrale</title>
 </head>
-<body>
+<body style="margin:0;">
+<style>
+  :root{
+    --bg: #EDF1EC;
+    --bg-raised: #FFFFFF;
+    --ink: #16262B;
+    --ink-soft: #4A5B60;
+    --line: #D3DBD4;
+    --desk: #1F6F78;
+    --desk-bg: #E4EFEE;
+    --lab: #6B7A3D;
+    --lab-bg: #EBEFDF;
+    --jobday: #C1592E;
+    --jobday-bg: #F5E7DF;
+    --donna: #8A3B5E;
+    --donna-bg: #F1E1E9;
+    --attrattiva: #B9862A;
+    --attrattiva-bg: #F5EBD6;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(22,38,43,0.06), 0 8px 24px rgba(22,38,43,0.06);
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
 
-<header>
-  <div>
-    <div class="logo">FORMA</div>
-    <div class="claim">La costanza è il talento</div>
+  *{box-sizing:border-box;}
+  .pc-root{
+    font-family:'IBM Plex Sans', system-ui, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .pc-root h1,.pc-root h2,.pc-root h3,.pc-root .disp{
+    font-family:'Space Grotesk', system-ui, sans-serif;
+    letter-spacing:-0.01em;
+  }
+  .pc-mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.01em; }
+
+  .pc-header{
+    padding:20px 18px 14px;
+    display:flex; align-items:center; justify-content:space-between;
+    border-bottom:1px solid var(--line);
+    background:var(--bg-raised);
+    position:sticky; top:0; z-index:20;
+  }
+  .pc-brand{ display:flex; flex-direction:column; gap:2px; }
+  .pc-brand .eyebrow{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--desk); }
+  .pc-brand h1{ font-size:19px; font-weight:700; margin:0; }
+  .pc-gear{
+    width:38px; height:38px; border-radius:50%;
+    border:1px solid var(--line); background:var(--bg-raised);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; color:var(--ink-soft); flex-shrink:0;
+  }
+  .pc-gear:hover{ border-color:var(--desk); color:var(--desk); }
+  .pc-gear:focus-visible, .pc-tab:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--desk); outline-offset:2px;
+  }
+
+  .pc-tabs{
+    display:flex; gap:4px; padding:10px 14px; overflow-x:auto;
+    background:var(--bg-raised); border-bottom:1px solid var(--line);
+    position:sticky; top:65px; z-index:19;
+  }
+  .pc-tab{
+    font-family:'IBM Plex Sans',sans-serif; font-size:14px; font-weight:600;
+    padding:9px 14px; border-radius:999px; border:1px solid transparent;
+    background:transparent; color:var(--ink-soft); cursor:pointer; white-space:nowrap;
+  }
+  .pc-tab.active{ background:var(--ink); color:#fff; }
+  .pc-tab:not(.active):hover{ background:var(--bg); color:var(--ink); }
+
+  .pc-view{ display:none; padding:22px 18px 60px; max-width:760px; margin:0 auto; }
+  .pc-view.active{ display:block; }
+
+  .pc-hero{ text-align:center; padding:18px 0 8px; }
+  .pc-hero p{ color:var(--ink-soft); font-size:15px; max-width:440px; margin:10px auto 0; }
+  .pc-compass-wrap{ display:flex; justify-content:center; margin:22px 0 8px; }
+  .pc-compass{ width:100%; max-width:340px; height:auto; }
+  .pc-compass .ring{ fill:none; stroke:var(--line); }
+  .pc-compass .needle{ fill:var(--ink); }
+  .pc-compass text{ font-family:'IBM Plex Mono',monospace; font-size:10px; fill:var(--ink-soft); }
+  .pc-point{ cursor:pointer; }
+  .pc-point circle.dot{ transition:r .15s ease; }
+  .pc-point:hover circle.dot, .pc-point:focus circle.dot{ r:9; }
+  .pc-point text.label{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:11.5px; fill:var(--ink); }
+
+  .pc-legend{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:18px; }
+  .pc-chip{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12.5px; font-weight:600; padding:6px 11px; border-radius:999px;
+    border:1px solid var(--line); background:var(--bg-raised); cursor:pointer;
+  }
+  .pc-chip .sw{ width:9px; height:9px; border-radius:50%; }
+  .pc-chip.active{ border-color:currentColor; }
+
+  .pc-card{
+    background:var(--bg-raised); border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px; margin-bottom:12px; box-shadow:var(--shadow);
+  }
+  .pc-tag{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:600;
+    text-transform:uppercase; letter-spacing:0.06em;
+    padding:4px 9px; border-radius:6px; margin-bottom:9px;
+  }
+  .pc-card h3{ font-size:16.5px; margin:0 0 6px; }
+  .pc-meta{ font-size:13.5px; color:var(--ink-soft); margin:2px 0; display:flex; gap:7px; }
+  .pc-meta .k{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); min-width:52px; padding-top:1px; }
+  .pc-cta{
+    display:inline-flex; align-items:center; gap:6px;
+    margin-top:11px; font-size:13.5px; font-weight:600;
+    color:#fff; background:var(--ink); padding:9px 14px; border-radius:9px;
+    text-decoration:none;
+  }
+  .pc-cta:hover{ background:var(--desk); }
+  .pc-cta.ghost{ background:transparent; color:var(--ink); border:1px solid var(--line); }
+  .pc-cta.ghost:hover{ border-color:var(--desk); color:var(--desk); background:transparent; }
+
+  .pc-section-title{ display:flex; align-items:baseline; gap:9px; margin:26px 0 12px; }
+  .pc-section-title h2{ font-size:16px; margin:0; }
+  .pc-section-title .cnt{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft); }
+  .pc-filterbar{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; align-items:center; }
+  .pc-filtergroup{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+  .pc-filterlabel{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); width:100%; margin:10px 0 2px; }
+  .pc-filterlabel:first-child{ margin-top:0; }
+  .pc-select-filter{
+    font-family:'IBM Plex Sans',sans-serif; font-size:12.5px; font-weight:600;
+    padding:7px 10px; border-radius:999px; border:1px solid var(--line); background:var(--bg-raised); color:var(--ink);
+  }
+
+  .pc-empty{ text-align:center; padding:34px 16px; color:var(--ink-soft); font-size:14px; border:1px dashed var(--line); border-radius:var(--radius); }
+
+  .pc-comune-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .pc-comune-btn{
+    text-align:left; background:var(--bg-raised); border:1px solid var(--line); border-radius:12px;
+    padding:12px 13px; cursor:pointer; font-family:'IBM Plex Sans',sans-serif;
+  }
+  .pc-comune-btn:hover{ border-color:var(--desk); }
+  .pc-comune-btn .nm{ font-weight:600; font-size:14px; display:block; }
+  .pc-comune-btn .pv{ font-size:11.5px; color:var(--ink-soft); }
+  .pc-comune-btn .dsk{ display:inline-block; margin-top:6px; font-size:10.5px; font-weight:600; color:var(--desk); background:var(--desk-bg); padding:2px 8px; border-radius:999px; }
+  .pc-province-h{ font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft); margin:22px 0 8px; }
+  .pc-province-h:first-child{ margin-top:0; }
+
+  .pc-back{
+    display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600;
+    color:var(--ink-soft); background:none; border:none; cursor:pointer; padding:0; margin-bottom:16px;
+  }
+  .pc-back:hover{ color:var(--desk); }
+  .pc-detail-title{ margin-bottom:2px; }
+  .pc-detail-sub{ color:var(--ink-soft); font-size:13.5px; margin-bottom:18px; }
+
+  .pc-timetable{ border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--bg-raised); }
+  .pc-trow{ display:flex; gap:12px; padding:12px 14px; border-bottom:1px solid var(--line); align-items:center; }
+  .pc-trow:last-child{ border-bottom:none; }
+  .pc-trow .days{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--desk); min-width:118px; }
+  .pc-trow .who{ flex:1; min-width:0; }
+  .pc-trow .who .comune{ font-weight:600; font-size:14px; }
+  .pc-trow .who .prog{ font-size:12.5px; color:var(--ink-soft); }
+  .pc-trow .hrs{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft); text-align:right; white-space:nowrap; }
+
+  .pc-adminbox{ background:var(--bg-raised); border:1px solid var(--line); border-radius:var(--radius); padding:18px; }
+  .pc-note{ font-size:12.5px; color:var(--ink-soft); background:var(--bg); border-radius:9px; padding:10px 12px; margin-bottom:14px; }
+  .pc-field{ margin-bottom:12px; }
+  .pc-field label{ display:block; font-size:12.5px; font-weight:600; margin-bottom:5px; }
+  .pc-field input, .pc-field select, .pc-field textarea{
+    width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:8px;
+    font-family:'IBM Plex Sans',sans-serif; font-size:14px; background:var(--bg);
+  }
+  .pc-row2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .pc-btn{
+    font-family:'IBM Plex Sans',sans-serif; font-weight:600; font-size:14px;
+    padding:10px 16px; border-radius:9px; border:none; cursor:pointer;
+    background:var(--ink); color:#fff;
+  }
+  .pc-btn:hover{ background:var(--desk); }
+  .pc-btn.danger{ background:transparent; color:var(--jobday); border:1px solid var(--jobday); padding:5px 10px; font-size:12px; }
+  .pc-btn.ghost{ background:transparent; color:var(--ink-soft); border:1px solid var(--line); }
+  .pc-btn.ghost:hover{ background:var(--bg); color:var(--ink); }
+  .pc-admin-event{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
+  .pc-admin-event:last-child{ border-bottom:none; }
+  .pc-admin-header{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .pc-admin-header .who{ font-size:12.5px; color:var(--ink-soft); }
+
+  @media (max-width:480px){
+    .pc-row2{ grid-template-columns:1fr; }
+    .pc-comune-grid{ grid-template-columns:1fr; }
+    .pc-trow{ flex-wrap:wrap; }
+    .pc-trow .hrs{ width:100%; text-align:left; }
+  }
+</style>
+
+<div class="pc-root" id="pcRoot">
+
+  <div class="pc-header">
+    <div class="pc-brand">
+      <span class="eyebrow">Punti Cardinali · For Work</span>
+      <h1>La rete dei servizi</h1>
+    </div>
+    <button class="pc-gear" id="pcGearBtn" title="Area operatori" aria-label="Area operatori">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+    </button>
   </div>
-  <div class="streak-badge">
-    🔥 <span><span class="streak-number" id="streakNum">0</span><br>giorni</span>
+
+  <div class="pc-tabs" role="tablist">
+    <button class="pc-tab active" data-view="home">Home</button>
+    <button class="pc-tab" data-view="calendario">Calendario</button>
+    <button class="pc-tab" data-view="comuni">Comuni</button>
   </div>
-</header>
 
-<!-- PROGRESS TO DECEMBER -->
-<div class="progress-section">
-  <div class="progress-label">
-    <span>Percorso verso Dicembre</span>
-    <strong id="progressPct">0%</strong>
+  <!-- HOME -->
+  <div class="pc-view active" id="view-home">
+    <div class="pc-hero">
+      <p>Orientamento gratuito alla formazione e al lavoro in 15 Comuni di Puglia. Scegli cosa ti serve, trova l'attività più vicina a te.</p>
+    </div>
+    <div class="pc-compass-wrap">
+      <svg class="pc-compass" viewBox="0 0 320 320" role="img" aria-label="Naviga per tipo di attività">
+        <circle class="ring" cx="160" cy="160" r="128" stroke-width="1"/>
+        <circle class="ring" cx="160" cy="160" r="86" stroke-width="1" stroke-dasharray="2 6"/>
+        <g class="needle"><path d="M160 92 L168 160 L160 228 L152 160 Z" opacity="0.12"/></g>
+        <circle cx="160" cy="160" r="3.5" fill="var(--ink)"/>
+        <g class="pc-point" data-cat="desk" tabindex="0" role="button" aria-label="Orientation Desk">
+          <circle class="dot" cx="160" cy="34" r="7" fill="var(--desk)"/>
+          <text class="label" x="160" y="16" text-anchor="middle">DESK</text>
+        </g>
+        <g class="pc-point" data-cat="lab" tabindex="0" role="button" aria-label="Orientation Lab">
+          <circle class="dot" cx="278" cy="115" r="7" fill="var(--lab)"/>
+          <text class="label" x="278" y="102" text-anchor="middle">LAB</text>
+        </g>
+        <g class="pc-point" data-cat="jobday" tabindex="0" role="button" aria-label="Job Day">
+          <circle class="dot" cx="234" cy="256" r="7" fill="var(--jobday)"/>
+          <text class="label" x="234" y="280" text-anchor="middle">JOB DAY</text>
+        </g>
+        <g class="pc-point" data-cat="donna" tabindex="0" role="button" aria-label="Puglia Donna Partecipa">
+          <circle class="dot" cx="86" cy="256" r="7" fill="var(--donna)"/>
+          <text class="label" x="86" y="280" text-anchor="middle">DONNA</text>
+        </g>
+        <g class="pc-point" data-cat="attrattiva" tabindex="0" role="button" aria-label="Puglia Attrattiva mareAsinistra">
+          <circle class="dot" cx="42" cy="115" r="7" fill="var(--attrattiva)"/>
+          <text class="label" x="42" y="102" text-anchor="middle">TERRITORIO</text>
+        </g>
+      </svg>
+    </div>
+    <div class="pc-legend">
+      <span class="pc-chip" style="color:var(--desk)"><span class="sw" style="background:var(--desk)"></span>Orientation Desk</span>
+      <span class="pc-chip" style="color:var(--lab)"><span class="sw" style="background:var(--lab)"></span>Orientation Lab</span>
+      <span class="pc-chip" style="color:var(--jobday)"><span class="sw" style="background:var(--jobday)"></span>Job Day</span>
+      <span class="pc-chip" style="color:var(--donna)"><span class="sw" style="background:var(--donna)"></span>Puglia Donna Partecipa</span>
+      <span class="pc-chip" style="color:var(--attrattiva)"><span class="sw" style="background:var(--attrattiva)"></span>Puglia Attrattiva</span>
+    </div>
+
+    <div class="pc-section-title"><h2>Non sai da dove iniziare?</h2></div>
+    <div class="pc-card">
+      <p style="margin:0 0 10px;font-size:14px;color:var(--ink-soft)">Parla gratuitamente con un orientatore: ti aiuta a capire di cosa hai bisogno e a quale attività indirizzarti.</p>
+      <a class="pc-cta" href="https://bit.ly/4eoWdcs?r=qr" target="_blank" rel="noopener">Prenota un colloquio gratuito →</a>
+    </div>
   </div>
-  <div class="progress-bar-bg">
-    <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+
+  <!-- CALENDARIO -->
+  <div class="pc-view" id="view-calendario">
+    <div class="pc-section-title"><h2>Eventi in programma</h2><span class="cnt" id="pcEventsCount">0</span></div>
+
+    <div class="pc-filterlabel">Tipologia</div>
+    <div class="pc-filtergroup" id="pcCalFiltersCat"></div>
+
+    <div class="pc-filterlabel">Fascia oraria</div>
+    <div class="pc-filtergroup" id="pcCalFiltersFascia"></div>
+
+    <div class="pc-filterlabel">Comune</div>
+    <div class="pc-filtergroup">
+      <select class="pc-select-filter" id="pcCalFilterComune"></select>
+    </div>
+
+    <div id="pcEventsList" style="margin-top:14px"></div>
   </div>
-</div>
 
-<!-- DATE NAV -->
-<div class="date-nav">
-  <button id="prevDay">‹</button>
-  <div class="date-display">
-    <div class="date-day" id="dateDay">—</div>
-    <div class="date-sub" id="dateSub">—</div>
+  <!-- COMUNI (griglia) -->
+  <div class="pc-view" id="view-comuni">
+    <div class="pc-section-title"><h2>Trova il tuo Comune</h2><span class="cnt">15 Comuni della rete</span></div>
+    <div id="pcComuniGrid"></div>
   </div>
-  <button id="nextDay">›</button>
-</div>
 
-<!-- MOTIVAZIONE -->
-<div class="motivation-block">
-  <div class="motivation-icon">💬</div>
-  <div>
-    <div class="motivation-text" id="motivationText">Caricamento...</div>
-    <div class="motivation-author" id="motivationAuthor">—</div>
+  <!-- COMUNE DETTAGLIO -->
+  <div class="pc-view" id="view-comune-detail">
+    <button class="pc-back" id="pcBackToComuni">← Torna ai Comuni</button>
+    <h2 class="pc-detail-title" id="pcDetailComune">—</h2>
+    <div class="pc-detail-sub" id="pcDetailProgetto">—</div>
+
+    <div id="pcDetailDeskSection"></div>
+
+    <div class="pc-section-title"><h2>Eventi in questo Comune</h2><span class="cnt" id="pcDetailEventsCount">0</span></div>
+    <div class="pc-filterlabel">Tipologia</div>
+    <div class="pc-filtergroup" id="pcDetailFiltersCat"></div>
+    <div class="pc-filterlabel">Fascia oraria</div>
+    <div class="pc-filtergroup" id="pcDetailFiltersFascia"></div>
+    <div id="pcDetailEventsList" style="margin-top:14px"></div>
   </div>
-</div>
 
-<!-- SEZIONE: CORPO -->
-<div class="section-block">
-  <div class="section-title">Corpo & Movimento</div>
-  <!-- habits injected here -->
-</div>
+  <!-- ADMIN MODAL -->
+  <div id="pcAdminOverlay" style="display:none;position:fixed;inset:0;background:rgba(22,38,43,0.45);z-index:50;align-items:flex-start;justify-content:center;overflow-y:auto;padding:26px 16px;">
+    <div class="pc-adminbox" style="max-width:520px;width:100%;margin-top:20px;position:relative;">
+      <button id="pcAdminClose" aria-label="Chiudi" style="position:absolute;top:12px;right:12px;background:none;border:none;font-size:18px;cursor:pointer;color:var(--ink-soft)">✕</button>
+      <h2 style="margin-top:0">Area operatori</h2>
 
-<!-- SEZIONE: ALIMENTAZIONE -->
-<div class="section-block">
-  <div class="section-title">Alimentazione</div>
-</div>
-
-<!-- SEZIONE: MENTE -->
-<div class="section-block">
-  <div class="section-title">Mente & Recupero</div>
-</div>
-
-<!-- SEZIONE: ABITUDINI BASE -->
-<div class="section-block">
-  <div class="section-title">Abitudini Base</div>
-</div>
-
-<!-- WEEKLY VIEW -->
-<div class="weekly-view">
-  <div class="section-title">Questa settimana</div>
-  <div class="week-grid" id="weekGrid"></div>
-</div>
-
-<!-- STATS -->
-<div class="stats-row">
-  <div class="stat-cell">
-    <div class="stat-num accent" id="statToday">0</div>
-    <div class="stat-lbl">Oggi</div>
-  </div>
-  <div class="stat-cell">
-    <div class="stat-num verde" id="statStreak">0</div>
-    <div class="stat-lbl">Streak</div>
-  </div>
-  <div class="stat-cell">
-    <div class="stat-num" id="statTotal">0</div>
-    <div class="stat-lbl">Check totali</div>
-  </div>
-</div>
-
-<!-- DECEMBER -->
-<div class="december-target">
-  Obiettivo: <strong>Dicembre 2026</strong> — Versione migliore di te
-</div>
-
-<!-- AZIONI -->
-<div class="footer-actions">
-  <button class="btn" onclick="resetDay()">Reset giorno</button>
-  <button class="btn primary" onclick="completeAll()">Tutto fatto ✓</button>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-// ============================================================
-// DATA
-// ============================================================
-const HABITS = [
-  // CORPO
-  { id: 'allenamento', section: 0, name: 'Allenamento', detail: 'Calisthenics, palestra o outdoor — min 30 min', freq: '5×/sett', days: [1,2,3,5,6] },
-  { id: 'camminata', section: 0, name: 'Camminata attiva', detail: '7.000+ passi o 20 min fuori', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
-  { id: 'stretching', section: 0, name: 'Mobilità / stretching', detail: '10 min al mattino o post-allenamento', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
-  { id: 'scale', section: 0, name: 'Scala, mai ascensore', detail: 'Regola fissa, ogni giorno', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
-
-  // ALIMENTAZIONE
-  { id: 'colazione', section: 1, name: 'Colazione proteica', detail: 'Uova, yogurt greco, o equivalente', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
-  { id: 'acqua', section: 1, name: '2L di acqua', detail: 'Bottiglia da tracciare durante il giorno', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
-  { id: 'no_junk', section: 1, name: 'Niente junk food', detail: 'Snack processati, fritti, dolci industriali', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
-  { id: 'verdure', section: 1, name: 'Verdura a pranzo o cena', detail: 'Almeno un pasto con verdure fresche', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
-
-  // MENTE
-  { id: 'sonno', section: 2, name: 'Dormire 7–8 ore', detail: 'Spegni lo schermo 30 min prima del letto', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
-  { id: 'lettura', section: 2, name: '15 min di lettura', detail: 'Non scrolling — libro, articolo, saggistica', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
-  { id: 'no_screen', section: 2, name: 'Niente social la mattina', detail: 'Prima ora del giorno senza feed', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
-  { id: 'recovery', section: 2, name: 'Giorno di recupero attivo', detail: 'Camminata, respirazione, niente pressione', freq: '2×/sett', days: [0,4] },
-
-  // BASE
-  { id: 'sveglia', section: 3, name: 'Sveglia alla stessa ora', detail: 'Ritmo circadiano = base di tutto', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
-  { id: 'pianifica', section: 3, name: 'Pianifica il giorno (2 min)', detail: 'Tre priorità scritte la mattina', freq: 'Tutti', days: [0,1,2,3,4,5,6] },
-  { id: 'pesa', section: 3, name: 'Pesati (check mensile)', detail: 'Non ossessione — solo monitoraggio', freq: '1×/sett', days: [1] },
-];
-
-const MOTIVAZIONI = [
-  { text: "Non cercare la motivazione. Costruisci la disciplina — quella non scappa.", author: "— Regime" },
-  { text: "Ogni giorno che chiudi bene è una versione di te che non torna indietro.", author: "— Costanza" },
-  { text: "Non devi sentirti bene per iniziare. Devi iniziare per sentirti bene.", author: "— Metodo" },
-  { text: "Il corpo risponde. Sempre. Dagli un motivo per farlo.", author: "— Biologia" },
-  { text: "Dicembre arriva comunque. La domanda è: chi sarai?", author: "— Obiettivo" },
-  { text: "Una cattiva sessione è infinitamente meglio di nessuna sessione.", author: "— Processo" },
-  { text: "Il tuo unico avversario è la versione di ieri.", author: "— Benchmark" },
-];
-
-const SECTION_LABELS = ['Corpo & Movimento', 'Alimentazione', 'Mente & Recupero', 'Abitudini Base'];
-const DAYS_IT = ['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
-const MONTHS_IT = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
-
-// ============================================================
-// STATE
-// ============================================================
-let currentDate = new Date();
-currentDate.setHours(0,0,0,0);
-
-function dateKey(d) {
-  return d.toISOString().split('T')[0];
-}
-
-function getState() {
-  try { return JSON.parse(localStorage.getItem('forma_state') || '{}'); } catch { return {}; }
-}
-
-function saveState(s) {
-  localStorage.setItem('forma_state', JSON.stringify(s));
-}
-
-function getDayData(date) {
-  const s = getState();
-  return s[dateKey(date)] || {};
-}
-
-function setHabit(date, id, val) {
-  const s = getState();
-  const k = dateKey(date);
-  if (!s[k]) s[k] = {};
-  s[k][id] = val;
-  saveState(s);
-}
-
-// ============================================================
-// RENDER
-// ============================================================
-function render() {
-  renderHeader();
-  renderSections();
-  renderWeek();
-  renderStats();
-  renderMotivation();
-  renderProgress();
-}
-
-function renderHeader() {
-  const d = currentDate;
-  const today = new Date(); today.setHours(0,0,0,0);
-  const isToday = d.getTime() === today.getTime();
-  const diff = Math.round((d - today) / 86400000);
-
-  let label;
-  if (isToday) label = 'Oggi';
-  else if (diff === -1) label = 'Ieri';
-  else if (diff === 1) label = 'Domani';
-  else label = DAYS_IT[d.getDay()];
-
-  document.getElementById('dateDay').textContent = `${label}, ${d.getDate()} ${MONTHS_IT[d.getMonth()]}`;
-  document.getElementById('dateSub').textContent = `${d.getFullYear()} — settimana ${getWeekNum(d)}`;
-}
-
-function renderSections() {
-  const sectionEls = document.querySelectorAll('.section-block');
-  const dayData = getDayData(currentDate);
-  const dow = currentDate.getDay();
-
-  sectionEls.forEach((el, idx) => {
-    // Remove existing cards
-    el.querySelectorAll('.habit-card').forEach(c => c.remove());
-
-    const relevant = HABITS.filter(h => h.section === idx && h.days.includes(dow));
-
-    relevant.forEach(h => {
-      const done = !!dayData[h.id];
-      const card = document.createElement('div');
-      card.className = `habit-card${done ? ' done' : ''}`;
-      card.innerHTML = `
-        <div class="check-circle">${done ? '✓' : ''}</div>
-        <div class="habit-info">
-          <div class="habit-name">${h.name}</div>
-          <div class="habit-detail">${h.detail}</div>
+      <div id="pcLoginGate">
+        <p class="pc-note">Accesso riservato agli operatori dei Comuni della rete. Se non hai ancora un account, contatta chi gestisce il progetto.</p>
+        <div class="pc-field">
+          <label for="pcLoginEmail">Email</label>
+          <input type="email" id="pcLoginEmail" placeholder="nome@comune.it" autocomplete="username">
         </div>
-        <div class="habit-freq">${h.freq}</div>
-      `;
-      card.addEventListener('click', () => toggleHabit(h.id));
-      el.appendChild(card);
+        <div class="pc-field">
+          <label for="pcLoginPassword">Password</label>
+          <input type="password" id="pcLoginPassword" placeholder="········" autocomplete="current-password">
+        </div>
+        <button class="pc-btn" id="pcLoginSubmit">Accedi</button>
+        <p id="pcLoginError" style="color:var(--jobday);font-size:13px;display:none;margin-top:8px"></p>
+      </div>
+
+      <div id="pcAdminPanel" style="display:none">
+        <div class="pc-admin-header">
+          <p class="pc-note" style="margin-bottom:0;flex:1">Gli eventi che aggiungi qui compaiono subito nel Calendario e nella scheda del Comune, con le stesse informazioni che vedrà chi vuole iscriversi.</p>
+        </div>
+        <div style="text-align:right;margin:-6px 0 14px">
+          <span class="who" id="pcLoggedAs"></span>
+          <button class="pc-btn ghost" id="pcLogoutBtn" style="margin-left:8px;padding:5px 10px;font-size:12px">Esci</button>
+        </div>
+
+        <div class="pc-field">
+          <label for="pcFTitolo">Titolo evento *</label>
+          <input type="text" id="pcFTitolo" placeholder="Es. Job Day Grottaglie">
+        </div>
+        <div class="pc-row2">
+          <div class="pc-field">
+            <label for="pcFTipo">Tipologia evento *</label>
+            <select id="pcFTipo">
+              <option value="desk">Orientation Desk</option>
+              <option value="lab">Orientation Lab</option>
+              <option value="jobday" selected>Job Day</option>
+              <option value="donna">Puglia Donna Partecipa</option>
+              <option value="attrattiva">Puglia Attrattiva – mareAsinistra</option>
+            </select>
+          </div>
+          <div class="pc-field">
+            <label for="pcFComune">Comune *</label>
+            <select id="pcFComune"></select>
+          </div>
+        </div>
+        <div class="pc-row2">
+          <div class="pc-field">
+            <label for="pcFData">Data *</label>
+            <input type="date" id="pcFData">
+          </div>
+          <div class="pc-field">
+            <label for="pcFFascia">Fascia oraria *</label>
+            <select id="pcFFascia">
+              <option value="mattina">Mattina</option>
+              <option value="pomeriggio">Pomeriggio</option>
+              <option value="giornata">Mattina e pomeriggio</option>
+            </select>
+          </div>
+        </div>
+        <p class="pc-note" style="margin-top:-4px">La fascia oraria serve per i filtri del Calendario; l'orario qui sotto è quello mostrato per esteso a chi legge l'evento.</p>
+        <div class="pc-row2">
+          <div class="pc-field">
+            <label for="pcFOra">Orario *</label>
+            <input type="text" id="pcFOra" placeholder="Es. 10:00–13:00">
+          </div>
+          <div class="pc-field">
+            <label for="pcFTelefono">Numero di telefono</label>
+            <input type="tel" id="pcFTelefono" placeholder="Es. 099 735 2514">
+          </div>
+        </div>
+        <div class="pc-field">
+          <label for="pcFLuogo">Luogo e indirizzo *</label>
+          <input type="text" id="pcFLuogo" placeholder="Es. Biblioteca Comunale, Via Roma 12">
+        </div>
+        <div class="pc-field">
+          <label for="pcFPartner">A cura del partner</label>
+          <input type="text" id="pcFPartner" placeholder="Es. Comune di Grottaglie / Progetto S.V.O.L.T.A.">
+        </div>
+        <div class="pc-field">
+          <label for="pcFDescrizione">Descrizione</label>
+          <textarea id="pcFDescrizione" rows="3" placeholder="Cosa troverà chi partecipa, a chi è rivolto, come iscriversi"></textarea>
+        </div>
+        <div class="pc-field">
+          <label for="pcFNote">Note</label>
+          <textarea id="pcFNote" rows="2" placeholder="Informazioni aggiuntive facoltative"></textarea>
+        </div>
+        <div class="pc-field">
+          <label for="pcFImmagine">Immagine locandina (link)</label>
+          <input type="url" id="pcFImmagine" placeholder="https://... link a un'immagine già online">
+          <p class="pc-note" style="margin-top:6px;margin-bottom:0">Qui non è possibile caricare un file: incolla il link di un'immagine già pubblicata (es. da un post Facebook, Google Drive con condivisione pubblica, o dal sito).</p>
+        </div>
+
+        <button class="pc-btn" id="pcAddEvent">Aggiungi evento</button>
+        <p id="pcAddMsg" style="font-size:13px;color:var(--lab);display:none;margin-top:8px">Evento salvato.</p>
+
+        <div class="pc-section-title" style="margin-top:24px"><h2>Eventi pubblicati</h2></div>
+        <div id="pcAdminList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+(function(){
+  const CTA_LINK = "https://bit.ly/4eoWdcs?r=qr";
+
+  if(!window.supabase || !window.SUPABASE_URL || window.SUPABASE_URL.indexOf('INCOLLA') === 0){
+    console.warn('Configurazione Supabase mancante: completa config.js (vedi SETUP.md).');
+  }
+  const supabase = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+
+  const CATS = {
+    desk:       { label:"Orientation Desk",  color:"var(--desk)",       bg:"var(--desk-bg)" },
+    lab:        { label:"Orientation Lab",   color:"var(--lab)",        bg:"var(--lab-bg)" },
+    jobday:     { label:"Job Day",           color:"var(--jobday)",     bg:"var(--jobday-bg)" },
+    donna:      { label:"Puglia Donna Partecipa", color:"var(--donna)", bg:"var(--donna-bg)" },
+    attrattiva: { label:"Puglia Attrattiva – mareAsinistra", color:"var(--attrattiva)", bg:"var(--attrattiva-bg)" }
+  };
+  const FASCE = {
+    mattina:    { label:"Mattina" },
+    pomeriggio: { label:"Pomeriggio" },
+    giornata:   { label:"Mattina e pomeriggio" }
+  };
+
+  // Dato ufficiale: sportelli attivi con sede e orario pubblicati sulla landing page
+  const DESKS = [
+    { comune:"Grottaglie", provincia:"Taranto", progetto:"S.V.O.L.T.A.", sede:"Biblioteca Comunale “G. Pignatelli”", giorni:"Martedì e Giovedì", orari:"10:00–13:00 / 15:30–18:30", maps:"https://maps.app.goo.gl/hMeuYtyCRGaEpyFu5" },
+    { comune:"Laterza", provincia:"Taranto", progetto:"Laterza S.T.A.R.T.", sede:"Sala Cavallerizza, Palazzo Marchesale, Piazza Plebiscito 74014", giorni:"Martedì e Venerdì", orari:"08:00–14:00", maps:"https://maps.app.goo.gl/4stWduoaYeHofL7n9" },
+    { comune:"Palagiano", provincia:"Taranto", progetto:"Palagiano O.R.I.E.N.T.A.", sede:"Corso Vittorio Emanuele 4, 74019", giorni:"Lunedì e Giovedì", orari:"08:00–14:00", maps:"https://maps.app.goo.gl/bAMcAZ85CumXe61EA" },
+    { comune:"Villa Castelli", provincia:"Brindisi", progetto:"Villa Castelli Solidale ed Inclusiva", sede:"Biblioteca Comunale, Via della Pace 1", giorni:"Lunedì e Mercoledì", orari:"08:00–14:00", maps:"https://maps.app.goo.gl/gm7CWYBHWMpfw43q8" },
+    { comune:"Trepuzzi", provincia:"Lecce", progetto:"TRIPUDIUM", sede:"Bibliò Biblioteca di comunità, Via G. Pepe 27", giorni:"Martedì e Giovedì", orari:"09:00–12:00 / 15:00–18:00", maps:"https://maps.app.goo.gl/nJAKG4pg9mCA8ya89" }
+  ];
+
+  // Dato ufficiale: altri Comuni della rete, senza calendario pubblicato
+  const OTHER_COMUNI = [
+    { comune:"Carosino", provincia:"Taranto", progetto:"Una bussola per il futuro 2" },
+    { comune:"Faggiano", provincia:"Taranto", progetto:"Futuro in corso" },
+    { comune:"Monteiasi", provincia:"Taranto", progetto:"Occupazione" },
+    { comune:"Montemesola", provincia:"Taranto", progetto:"Dall'idea all'impresa – orientamento strategico per lo sviluppo della formazione e dell'occupazione" },
+    { comune:"Monteparano", provincia:"Taranto", progetto:"OccupazioneINformazione – Verso nuovi orizzonti" },
+    { comune:"San Giorgio Ionico", provincia:"Taranto", progetto:"LA BUSSOLA" },
+    { comune:"Provincia di Taranto", provincia:"Taranto", progetto:"OrienTA: Provincia è lavoro" },
+    { comune:"Acquaviva delle Fonti", provincia:"Bari", progetto:"Avanti tutta!" },
+    { comune:"Capurso", provincia:"Bari", progetto:"Capurso NEXT" },
+    { comune:"Surbo", provincia:"Lecce", progetto:"La bussola del lavoro" }
+  ];
+
+  const ALL_COMUNI = DESKS.map(d => ({...d, hasDesk:true}))
+    .concat(OTHER_COMUNI.map(d => ({...d, hasDesk:false})));
+
+  function getComuneInfo(nome){
+    return ALL_COMUNI.find(c => c.comune === nome) || null;
+  }
+
+  const root = document.getElementById('pcRoot');
+  let events = [];
+
+  // calendario filters
+  let calCat = null, calFascia = null, calComune = "";
+  // scheda comune filters
+  let detailComune = null, detailCat = null, detailFascia = null;
+
+  // ---------- Dati eventi (Supabase) ----------
+  async function loadEvents(){
+    const { data, error } = await supabase
+      .from('eventi')
+      .select('*')
+      .order('data', { ascending: true });
+    events = error ? [] : data;
+    if(error) console.error('Errore caricamento eventi', error);
+  }
+
+  // ---------- Utils ----------
+  function fmtDate(d){
+    try{
+      const dt = new Date(d + 'T00:00:00');
+      return dt.toLocaleDateString('it-IT', { weekday:'short', day:'2-digit', month:'short', year:'numeric' });
+    }catch(e){ return d; }
+  }
+  function catTag(cat){
+    const c = CATS[cat] || CATS.desk;
+    return `<span class="pc-tag" style="background:${c.bg};color:${c.color}">${c.label}</span>`;
+  }
+  function escapeHtml(s){
+    return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+  function eventCardHtml(e){
+    const fascia = FASCE[e.fascia] ? FASCE[e.fascia].label : '';
+    const img = e.immagine ? `<img src="${escapeHtml(e.immagine)}" alt="Locandina ${escapeHtml(e.titolo)}" style="width:100%;height:auto;display:block;border-radius:10px;margin-bottom:12px;border:1px solid var(--line)" onerror="this.style.display='none'">` : '';
+    const tel = e.telefono ? `<div class="pc-meta"><span class="k">Telefono</span><span><a href="tel:${escapeHtml(e.telefono.replace(/\s+/g,''))}" style="color:var(--ink)">${escapeHtml(e.telefono)}</a></span></div>` : '';
+    const partner = e.partner ? `<div class="pc-meta"><span class="k">A cura di</span><span>${escapeHtml(e.partner)}</span></div>` : '';
+    const descr = e.descrizione ? `<p style="font-size:13.5px;color:var(--ink);margin:10px 0">${escapeHtml(e.descrizione)}</p>` : '';
+    return `
+      <div class="pc-card">
+        ${img}
+        ${catTag(e.tipo)}
+        <h3>${escapeHtml(e.titolo)}</h3>
+        <div class="pc-meta"><span class="k">Quando</span><span>${fmtDate(e.data)}${fascia ? ' · ' + fascia : ''}${e.ora ? ' · ' + escapeHtml(e.ora) : ''}</span></div>
+        <div class="pc-meta"><span class="k">Dove</span><span>${escapeHtml(e.comune)}${e.luogo ? ' · ' + escapeHtml(e.luogo) : ''}</span></div>
+        ${tel}
+        ${partner}
+        ${descr}
+        ${e.note ? `<div class="pc-meta"><span class="k">Note</span><span>${escapeHtml(e.note)}</span></div>` : ''}
+        <a class="pc-cta" href="${CTA_LINK}" target="_blank" rel="noopener">Prenota o candidati →</a>
+      </div>`;
+  }
+
+  // ---------- Calendario ----------
+  function renderCalFilters(){
+    const cat = document.getElementById('pcCalFiltersCat');
+    cat.innerHTML = Object.keys(CATS).map(k=>{
+      const c = CATS[k]; const active = calCat === k;
+      return `<button class="pc-chip ${active?'active':''}" data-calcat="${k}" style="color:${c.color}"><span class="sw" style="background:${c.color}"></span>${c.label}</button>`;
+    }).join('') + `<button class="pc-chip ${!calCat?'active':''}" data-calcat="" style="color:var(--ink-soft)">Tutte</button>`;
+    cat.querySelectorAll('[data-calcat]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{ calCat = btn.getAttribute('data-calcat') || null; renderCalFilters(); renderEventsList(); });
     });
 
-    if (relevant.length === 0) {
-      const rest = document.createElement('div');
-      rest.style.cssText = 'font-size:13px;color:var(--grigio);padding:8px 0;font-style:italic;';
-      rest.textContent = 'Nessun impegno programmato oggi per questa area.';
-      el.appendChild(rest);
+    const fascia = document.getElementById('pcCalFiltersFascia');
+    fascia.innerHTML = Object.keys(FASCE).map(k=>{
+      const active = calFascia === k;
+      return `<button class="pc-chip ${active?'active':''}" data-calfascia="${k}" style="color:var(--ink)">${FASCE[k].label}</button>`;
+    }).join('') + `<button class="pc-chip ${!calFascia?'active':''}" data-calfascia="" style="color:var(--ink-soft)">Tutte</button>`;
+    fascia.querySelectorAll('[data-calfascia]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{ calFascia = btn.getAttribute('data-calfascia') || null; renderCalFilters(); renderEventsList(); });
+    });
+
+    const sel = document.getElementById('pcCalFilterComune');
+    if(sel.options.length === 0){
+      sel.innerHTML = `<option value="">Tutti i Comuni</option>` +
+        ALL_COMUNI.map(c => `<option value="${escapeHtml(c.comune)}">${escapeHtml(c.comune)}</option>`).join('');
+      sel.addEventListener('change', ()=>{ calComune = sel.value; renderEventsList(); });
     }
+    sel.value = calComune;
+  }
+
+  function renderEventsList(){
+    const el = document.getElementById('pcEventsList');
+    const today = new Date().toISOString().slice(0,10);
+    let list = events.filter(e =>
+      (!calCat || e.tipo === calCat) &&
+      (!calFascia || e.fascia === calFascia) &&
+      (!calComune || e.comune === calComune) &&
+      (e.data||'') >= today
+    );
+    list.sort((a,b)=> (a.data||'').localeCompare(b.data||''));
+    document.getElementById('pcEventsCount').textContent = list.length;
+    if(list.length === 0){
+      el.innerHTML = `<div class="pc-empty">Nessun evento in programma per questi filtri.<br>Gli operatori possono aggiungerlo dall'area operatori.</div>`;
+      return;
+    }
+    el.innerHTML = list.map(eventCardHtml).join('');
+  }
+
+  // ---------- Comuni: griglia ----------
+  function renderComuniGrid(){
+    const el = document.getElementById('pcComuniGrid');
+    const provOrder = ["Taranto","Brindisi","Lecce","Bari"];
+    let html = '';
+    provOrder.forEach(prov=>{
+      const list = ALL_COMUNI.filter(c => c.provincia === prov);
+      if(list.length === 0) return;
+      html += `<div class="pc-province-h">Provincia di ${prov}</div><div class="pc-comune-grid">`;
+      html += list.map(c => `
+        <button class="pc-comune-btn" data-comune="${escapeHtml(c.comune)}">
+          <span class="nm">${escapeHtml(c.comune)}</span>
+          <span class="pv">${escapeHtml(c.progetto)}</span>
+          ${c.hasDesk ? '<span class="dsk">Sportello attivo</span>' : ''}
+        </button>
+      `).join('');
+      html += `</div>`;
+    });
+    el.innerHTML = html;
+    el.querySelectorAll('[data-comune]').forEach(btn=>{
+      btn.addEventListener('click', ()=> openComuneDetail(btn.getAttribute('data-comune')));
+    });
+  }
+
+  // ---------- Comune: dettaglio ----------
+  function openComuneDetail(nome){
+    const info = getComuneInfo(nome);
+    if(!info) return;
+    detailComune = nome; detailCat = null; detailFascia = null;
+
+    document.getElementById('pcDetailComune').textContent = info.comune;
+    document.getElementById('pcDetailProgetto').textContent = `${info.progetto} · Provincia di ${info.provincia}`;
+
+    const deskEl = document.getElementById('pcDetailDeskSection');
+    if(info.hasDesk){
+      deskEl.innerHTML = `
+        <div class="pc-section-title"><h2>Orientation Desk</h2><span class="cnt">sportello fisso</span></div>
+        <div class="pc-card">
+          ${catTag('desk')}
+          <div class="pc-meta"><span class="k">Dove</span><span>${escapeHtml(info.sede)}</span></div>
+          <div class="pc-meta"><span class="k">Quando</span><span>${escapeHtml(info.giorni)}, ${escapeHtml(info.orari)}</span></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:11px">
+            <a class="pc-cta" href="${CTA_LINK}" target="_blank" rel="noopener">Prenota un colloquio →</a>
+            <a class="pc-cta ghost" href="${info.maps}" target="_blank" rel="noopener">Apri su Maps</a>
+          </div>
+        </div>`;
+    }else{
+      deskEl.innerHTML = `
+        <div class="pc-section-title"><h2>Orientation Desk</h2></div>
+        <div class="pc-empty">Nessuno sportello fisso ancora pubblicato per questo Comune.<br>Le attività si svolgono tramite laboratori ed eventi territoriali.</div>`;
+    }
+
+    renderDetailFilters();
+    renderDetailEventsList();
+    showView('comune-detail');
+  }
+
+  function renderDetailFilters(){
+    const cat = document.getElementById('pcDetailFiltersCat');
+    cat.innerHTML = Object.keys(CATS).map(k=>{
+      const c = CATS[k]; const active = detailCat === k;
+      return `<button class="pc-chip ${active?'active':''}" data-detcat="${k}" style="color:${c.color}"><span class="sw" style="background:${c.color}"></span>${c.label}</button>`;
+    }).join('') + `<button class="pc-chip ${!detailCat?'active':''}" data-detcat="" style="color:var(--ink-soft)">Tutte</button>`;
+    cat.querySelectorAll('[data-detcat]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{ detailCat = btn.getAttribute('data-detcat') || null; renderDetailFilters(); renderDetailEventsList(); });
+    });
+
+    const fascia = document.getElementById('pcDetailFiltersFascia');
+    fascia.innerHTML = Object.keys(FASCE).map(k=>{
+      const active = detailFascia === k;
+      return `<button class="pc-chip ${active?'active':''}" data-detfascia="${k}" style="color:var(--ink)">${FASCE[k].label}</button>`;
+    }).join('') + `<button class="pc-chip ${!detailFascia?'active':''}" data-detfascia="" style="color:var(--ink-soft)">Tutte</button>`;
+    fascia.querySelectorAll('[data-detfascia]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{ detailFascia = btn.getAttribute('data-detfascia') || null; renderDetailFilters(); renderDetailEventsList(); });
+    });
+  }
+
+  function renderDetailEventsList(){
+    const el = document.getElementById('pcDetailEventsList');
+    const today = new Date().toISOString().slice(0,10);
+    let list = events.filter(e =>
+      e.comune === detailComune &&
+      (!detailCat || e.tipo === detailCat) &&
+      (!detailFascia || e.fascia === detailFascia) &&
+      (e.data||'') >= today
+    );
+    list.sort((a,b)=> (a.data||'').localeCompare(b.data||''));
+    document.getElementById('pcDetailEventsCount').textContent = list.length;
+    if(list.length === 0){
+      el.innerHTML = `<div class="pc-empty">Nessun evento in programma per questo Comune con questi filtri.</div>`;
+      return;
+    }
+    el.innerHTML = list.map(eventCardHtml).join('');
+  }
+
+  // ---------- Tabs / navigazione ----------
+  function showView(name){
+    document.querySelectorAll('.pc-view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + name).classList.add('active');
+    document.querySelectorAll('.pc-tab').forEach(t => t.classList.toggle('active',
+      t.getAttribute('data-view') === name || (name === 'comune-detail' && t.getAttribute('data-view') === 'comuni')
+    ));
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.querySelectorAll('.pc-tab').forEach(t=>{
+    t.addEventListener('click', ()=> showView(t.getAttribute('data-view')));
   });
-}
+  document.getElementById('pcBackToComuni').addEventListener('click', ()=> showView('comuni'));
 
-function renderWeek() {
-  const grid = document.getElementById('weekGrid');
-  grid.innerHTML = '';
-  const today = new Date(); today.setHours(0,0,0,0);
-  const dow = today.getDay();
-  const monday = new Date(today);
-  monday.setDate(today.getDate() - ((dow + 6) % 7));
-
-  const state = getState();
-
-  for (let i = 0; i < 7; i++) {
-    const d = new Date(monday);
-    d.setDate(monday.getDate() + i);
-    const k = dateKey(d);
-    const isFuture = d > today;
-    const isToday2 = d.getTime() === today.getTime();
-    const dayDow = d.getDay();
-
-    const relevantToday = HABITS.filter(h => h.days.includes(dayDow));
-    const done = state[k] ? Object.values(state[k]).filter(Boolean).length : 0;
-    const total = relevantToday.length;
-    const pct = total > 0 ? done / total : 0;
-
-    let cls = 'week-dot';
-    if (isToday2) cls += ' today';
-    else if (isFuture) cls += ' future';
-    else if (pct === 1) cls += ' full';
-    else if (pct > 0) cls += ' partial';
-    else cls += ' zero';
-
-    const el = document.createElement('div');
-    el.className = 'week-day';
-    el.innerHTML = `
-      <div class="week-label">${DAYS_IT[d.getDay()]}</div>
-      <div class="${cls}">${isFuture ? '' : (pct === 1 ? '✓' : done > 0 ? done : '·')}</div>
-    `;
-    grid.appendChild(el);
-  }
-}
-
-function renderStats() {
-  const dow = currentDate.getDay();
-  const dayData = getDayData(currentDate);
-  const relevant = HABITS.filter(h => h.days.includes(dow));
-  const done = relevant.filter(h => !!dayData[h.id]).length;
-  document.getElementById('statToday').textContent = `${done}/${relevant.length}`;
-
-  const streak = calcStreak();
-  document.getElementById('statStreak').textContent = streak;
-  document.getElementById('streakNum').textContent = streak;
-
-  const state = getState();
-  let total = 0;
-  Object.values(state).forEach(d => Object.values(d).forEach(v => { if(v) total++; }));
-  document.getElementById('statTotal').textContent = total;
-}
-
-function renderMotivation() {
-  const idx = Math.floor(Date.now() / 86400000) % MOTIVAZIONI.length;
-  const m = MOTIVAZIONI[idx];
-  document.getElementById('motivationText').textContent = m.text;
-  document.getElementById('motivationAuthor').textContent = m.author;
-}
-
-function renderProgress() {
-  const start = new Date('2026-06-10');
-  const end = new Date('2026-12-31');
-  const now = new Date();
-  const pct = Math.min(100, Math.max(0, Math.round(((now - start) / (end - start)) * 100)));
-  document.getElementById('progressPct').textContent = pct + '%';
-  document.getElementById('progressBar').style.width = pct + '%';
-}
-
-// ============================================================
-// LOGIC
-// ============================================================
-function toggleHabit(id) {
-  const dayData = getDayData(currentDate);
-  const newVal = !dayData[id];
-  setHabit(currentDate, id, newVal);
-  render();
-  if (newVal) showToast('✓ fatto');
-}
-
-function resetDay() {
-  const s = getState();
-  s[dateKey(currentDate)] = {};
-  saveState(s);
-  render();
-  showToast('reset giorno');
-}
-
-function completeAll() {
-  const dow = currentDate.getDay();
-  const relevant = HABITS.filter(h => h.days.includes(dow));
-  const s = getState();
-  const k = dateKey(currentDate);
-  if (!s[k]) s[k] = {};
-  relevant.forEach(h => { s[k][h.id] = true; });
-  saveState(s);
-  render();
-  showToast('🔥 giornata perfetta!');
-}
-
-function calcStreak() {
-  const today = new Date(); today.setHours(0,0,0,0);
-  const state = getState();
-  let streak = 0;
-  let d = new Date(today);
-
-  while (true) {
-    const k = dateKey(d);
-    const dow = d.getDay();
-    const relevant = HABITS.filter(h => h.days.includes(dow));
-    if (relevant.length === 0) { d.setDate(d.getDate() - 1); continue; }
-    const dayData = state[k] || {};
-    const done = relevant.filter(h => !!dayData[h.id]).length;
-    if (done / relevant.length >= 0.7) {
-      streak++;
-      d.setDate(d.getDate() - 1);
-    } else break;
-    if (streak > 200) break;
-  }
-  return streak;
-}
-
-function getWeekNum(d) {
-  const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
-  date.setUTCDate(date.getUTCDate() + 4 - (date.getUTCDay() || 7));
-  const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
-  return Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
-}
-
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 1800);
-}
-
-// ============================================================
-// EVENTS
-// ============================================================
-document.getElementById('prevDay').addEventListener('click', () => {
-  currentDate.setDate(currentDate.getDate() - 1);
-  render();
-});
-
-document.getElementById('nextDay').addEventListener('click', () => {
-  const today = new Date(); today.setHours(0,0,0,0);
-  if (currentDate < today) {
-    currentDate.setDate(currentDate.getDate() + 1);
-    render();
-  }
-});
-
-// ============================================================
-// INIT
-// ============================================================
-render();
-
-// Register Service Worker
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js')
-      .then(() => console.log('SW registered'))
-      .catch(e => console.log('SW error:', e));
+  document.querySelectorAll('.pc-point').forEach(p=>{
+    const go = ()=>{
+      calCat = p.getAttribute('data-cat'); calFascia = null; calComune = "";
+      showView('calendario');
+      renderCalFilters();
+      renderEventsList();
+    };
+    p.addEventListener('click', go);
+    p.addEventListener('keydown', (ev)=>{ if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); go(); }});
   });
-}
+
+  // ---------- Admin: accesso ----------
+  const overlay = document.getElementById('pcAdminOverlay');
+
+  document.getElementById('pcGearBtn').addEventListener('click', async ()=>{
+    overlay.style.display = 'flex';
+    const { data: { session } } = await supabase.auth.getSession();
+    if(session){ showAdminPanel(session); } else { showLoginGate(); }
+  });
+  document.getElementById('pcAdminClose').addEventListener('click', ()=>{ overlay.style.display = 'none'; });
+  overlay.addEventListener('click', (ev)=>{ if(ev.target === overlay) overlay.style.display = 'none'; });
+
+  function showLoginGate(){
+    document.getElementById('pcLoginGate').style.display = 'block';
+    document.getElementById('pcAdminPanel').style.display = 'none';
+    document.getElementById('pcLoginError').style.display = 'none';
+  }
+  function showAdminPanel(session){
+    document.getElementById('pcLoginGate').style.display = 'none';
+    document.getElementById('pcAdminPanel').style.display = 'block';
+    document.getElementById('pcLoggedAs').textContent = session && session.user ? session.user.email : '';
+    populateComuneSelect();
+    renderAdminList();
+  }
+
+  document.getElementById('pcLoginSubmit').addEventListener('click', async ()=>{
+    const email = document.getElementById('pcLoginEmail').value.trim();
+    const password = document.getElementById('pcLoginPassword').value;
+    const errEl = document.getElementById('pcLoginError');
+    if(!email || !password){
+      errEl.textContent = 'Inserisci email e password.';
+      errEl.style.display = 'block';
+      return;
+    }
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if(error){
+      errEl.textContent = 'Accesso non riuscito: email o password errati.';
+      errEl.style.display = 'block';
+      return;
+    }
+    document.getElementById('pcLoginPassword').value = '';
+    showAdminPanel(data.session);
+  });
+
+  document.getElementById('pcLogoutBtn').addEventListener('click', async ()=>{
+    await supabase.auth.signOut();
+    showLoginGate();
+  });
+
+  function populateComuneSelect(){
+    const sel = document.getElementById('pcFComune');
+    if(sel.options.length === 0){
+      sel.innerHTML = ALL_COMUNI.map(c => `<option value="${escapeHtml(c.comune)}">${escapeHtml(c.comune)}</option>`).join('');
+    }
+  }
+
+  async function addEventFromForm(){
+    const titolo = document.getElementById('pcFTitolo').value.trim();
+    const tipo = document.getElementById('pcFTipo').value;
+    const comune = document.getElementById('pcFComune').value;
+    const data = document.getElementById('pcFData').value;
+    const fascia = document.getElementById('pcFFascia').value;
+    const ora = document.getElementById('pcFOra').value.trim();
+    const telefono = document.getElementById('pcFTelefono').value.trim();
+    const luogo = document.getElementById('pcFLuogo').value.trim();
+    const partner = document.getElementById('pcFPartner').value.trim();
+    const descrizione = document.getElementById('pcFDescrizione').value.trim();
+    const note = document.getElementById('pcFNote').value.trim();
+    const immagine = document.getElementById('pcFImmagine').value.trim();
+
+    if(!titolo || !comune || !data || !ora || !luogo){
+      alert('Compila almeno titolo, Comune, data, orario e luogo/indirizzo.');
+      return;
+    }
+
+    const { error } = await supabase.from('eventi').insert({
+      titolo, tipo, comune, data, fascia, ora, telefono, luogo, partner, descrizione, note, immagine
+    });
+    if(error){
+      alert('Errore nel salvataggio dell\'evento: ' + error.message);
+      return;
+    }
+
+    await loadEvents();
+    renderEventsList();
+    if(detailComune) renderDetailEventsList();
+    renderAdminList();
+
+    document.getElementById('pcFTitolo').value = '';
+    document.getElementById('pcFData').value = '';
+    document.getElementById('pcFOra').value = '';
+    document.getElementById('pcFTelefono').value = '';
+    document.getElementById('pcFLuogo').value = '';
+    document.getElementById('pcFPartner').value = '';
+    document.getElementById('pcFDescrizione').value = '';
+    document.getElementById('pcFNote').value = '';
+    document.getElementById('pcFImmagine').value = '';
+
+    const msg = document.getElementById('pcAddMsg');
+    msg.style.display = 'block';
+    setTimeout(()=> msg.style.display = 'none', 2200);
+  }
+  document.getElementById('pcAddEvent').addEventListener('click', addEventFromForm);
+
+  function renderAdminList(){
+    const el = document.getElementById('pcAdminList');
+    if(events.length === 0){
+      el.innerHTML = `<p style="font-size:13px;color:var(--ink-soft)">Nessun evento pubblicato ancora.</p>`;
+      return;
+    }
+    const sorted = events.slice().sort((a,b)=> (b.data||'').localeCompare(a.data||''));
+    el.innerHTML = sorted.map(e => `
+      <div class="pc-admin-event">
+        <div>
+          <div style="font-weight:600;font-size:13.5px">${escapeHtml(e.titolo)}</div>
+          <div style="font-size:12px;color:var(--ink-soft)">${CATS[e.tipo] ? CATS[e.tipo].label : e.tipo} · ${escapeHtml(e.comune)} · ${fmtDate(e.data)} · ${FASCE[e.fascia] ? FASCE[e.fascia].label : ''}${e.partner ? ' · ' + escapeHtml(e.partner) : ''}</div>
+        </div>
+        <button class="pc-btn danger" data-delid="${e.id}">Rimuovi</button>
+      </div>
+    `).join('');
+    el.querySelectorAll('[data-delid]').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        const id = btn.getAttribute('data-delid');
+        const { error } = await supabase.from('eventi').delete().eq('id', id);
+        if(error){
+          alert('Errore nella rimozione dell\'evento: ' + error.message);
+          return;
+        }
+        await loadEvents();
+        renderEventsList();
+        if(detailComune) renderDetailEventsList();
+        renderAdminList();
+      });
+    });
+  }
+
+  // ---------- Init ----------
+  async function init(){
+    renderComuniGrid();
+    renderCalFilters();
+    await loadEvents();
+    renderEventsList();
+  }
+  init();
+})();
 </script>
+
 </body>
 </html>
