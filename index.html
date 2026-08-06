@@ -416,10 +416,31 @@
 (function(){
   const CTA_LINK = "https://bit.ly/4eoWdcs?r=qr";
 
-  if(!window.supabase || !window.SUPABASE_URL || window.SUPABASE_URL.indexOf('INCOLLA') === 0){
-    console.warn('Configurazione Supabase mancante: completa config.js (vedi SETUP.md).');
+  const SUPABASE_READY = !!(window.supabase && window.SUPABASE_URL && window.SUPABASE_URL.indexOf('INCOLLA') !== 0);
+  if(!SUPABASE_READY){
+    console.warn('Supabase non configurato o non raggiungibile: completa config.js (vedi SETUP.md). L\'app resta consultabile, ma calendario e area operatori restano vuoti/non disponibili.');
   }
-  const supabase = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+  // Se il client Supabase non è disponibile (config.js incompleto, CDN irraggiungibile,
+  // rete assente) l'app non deve bloccarsi: usiamo uno stub che risponde sempre con un
+  // errore leggibile, così Home/Calendario/Comuni restano navigabili.
+  const supabase = SUPABASE_READY ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY) : {
+    from(){
+      const err = { message: 'Database non raggiungibile al momento.' };
+      const chain = {
+        select(){ return chain; },
+        order(){ return Promise.resolve({ data: [], error: err }); },
+        insert(){ return Promise.resolve({ data: null, error: err }); },
+        delete(){ return chain; },
+        eq(){ return Promise.resolve({ data: null, error: err }); }
+      };
+      return chain;
+    },
+    auth: {
+      getSession(){ return Promise.resolve({ data: { session: null } }); },
+      signInWithPassword(){ return Promise.resolve({ data: null, error: { message: 'Accesso non disponibile al momento (database irraggiungibile).' } }); },
+      signOut(){ return Promise.resolve({}); }
+    }
+  };
 
   const CATS = {
     desk:       { label:"Orientation Desk",  color:"var(--desk)",       bg:"var(--desk-bg)" },
