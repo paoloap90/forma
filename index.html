@@ -8,25 +8,39 @@
 <body style="margin:0;">
 <style>
   :root{
-    --bg: #EDF1EC;
+    /* Identità presa dal sito ufficiale Punti Cardinali For Work: gradiente cremisi→arancio→oro */
+    --brand-1: #C4204F;
+    --brand-2: #E67A2E;
+    --brand-3: #F0A93C;
+    --brand-1-dark: #9A1A3E;
+
+    --bg: #FBF5F0;
     --bg-raised: #FFFFFF;
-    --ink: #16262B;
-    --ink-soft: #4A5B60;
-    --line: #D3DBD4;
-    --desk: #1F6F78;
-    --desk-bg: #E4EFEE;
-    --lab: #6B7A3D;
-    --lab-bg: #EBEFDF;
-    --jobday: #C1592E;
-    --jobday-bg: #F5E7DF;
-    --donna: #8A3B5E;
-    --donna-bg: #F1E1E9;
-    --attrattiva: #B9862A;
-    --attrattiva-bg: #F5EBD6;
-    --radius: 14px;
-    --shadow: 0 1px 2px rgba(22,38,43,0.06), 0 8px 24px rgba(22,38,43,0.06);
+    --ink: #241014;
+    --ink-soft: #6B5A56;
+    --line: #EEDFDA;
+
+    --desk: #C4204F;
+    --desk-bg: #FBE4EA;
+    --desk-text: #FFFFFF;
+    --lab: #8A5A20;
+    --lab-bg: #F7EBD9;
+    --lab-text: #FFFFFF;
+    --jobday: #D9692C;
+    --jobday-bg: #FBE7DA;
+    --jobday-text: #241014;
+    --donna: #B23E78;
+    --donna-bg: #F8E1EC;
+    --donna-text: #FFFFFF;
+    --attrattiva: #C98826;
+    --attrattiva-bg: #F8EAD2;
+    --attrattiva-text: #241014;
+
+    --radius: 22px;
+    --radius-sm: 12px;
+    --shadow: 0 2px 4px rgba(36,16,20,0.07), 0 10px 28px rgba(36,16,20,0.09);
   }
-  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
 
   *{box-sizing:border-box;}
   .pc-root{
@@ -38,7 +52,8 @@
     -webkit-font-smoothing:antialiased;
   }
   .pc-root h1,.pc-root h2,.pc-root h3,.pc-root .disp{
-    font-family:'Space Grotesk', system-ui, sans-serif;
+    font-family:'Fredoka', system-ui, sans-serif;
+    font-weight:600;
     letter-spacing:-0.01em;
   }
   .pc-mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.01em; }
@@ -80,8 +95,19 @@
   .pc-view{ display:none; padding:22px 18px 60px; max-width:760px; margin:0 auto; }
   .pc-view.active{ display:block; }
 
-  .pc-hero{ text-align:center; padding:18px 0 8px; }
-  .pc-hero p{ color:var(--ink-soft); font-size:15px; max-width:440px; margin:10px auto 0; }
+  .pc-hero{ text-align:center; padding:4px 0 8px; }
+  .pc-hero-band{
+    background:linear-gradient(135deg, var(--brand-1), var(--brand-2) 65%, var(--brand-3));
+    border-radius:var(--radius); padding:26px 22px 22px; color:#fff;
+    box-shadow:var(--shadow); margin-bottom:6px;
+  }
+  .pc-hero-kicker{ font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.12em; opacity:0.9; margin:0 0 10px; }
+  .pc-hero-title{ font-family:'Fredoka',sans-serif; font-weight:700; font-size:22px; line-height:1.2; margin:0 0 10px; text-wrap:balance; }
+  .pc-hero-sub{ font-size:14.5px; opacity:0.96; margin:0 0 14px; max-width:400px; margin-left:auto; margin-right:auto; }
+  .pc-scope-note{
+    display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#fff;
+    background:rgba(255,255,255,0.18); padding:7px 13px; border-radius:999px; margin:0;
+  }
   .pc-compass-wrap{ display:flex; justify-content:center; margin:22px 0 8px; }
   .pc-compass{ width:100%; max-width:340px; height:auto; }
   .pc-compass .ring{ fill:none; stroke:var(--line); }
@@ -90,7 +116,7 @@
   .pc-point{ cursor:pointer; }
   .pc-point circle.dot{ transition:r .15s ease; }
   .pc-point:hover circle.dot, .pc-point:focus circle.dot{ r:9; }
-  .pc-point text.label{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:11.5px; fill:var(--ink); }
+  .pc-point text.label{ font-family:'Fredoka',sans-serif; font-weight:600; font-size:11.5px; fill:var(--ink); }
 
   .pc-legend{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:18px; }
   .pc-chip{
@@ -102,32 +128,33 @@
   .pc-chip.active{ border-color:currentColor; }
 
   .pc-scope-note{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--ink-soft); margin:12px auto 0; max-width:420px; }
-  .pc-activity-row{ display:flex; gap:11px; padding:13px 14px; border-bottom:1px solid var(--line); }
+  .pc-activity-row{ display:flex; gap:12px; padding:14px; border-bottom:1px solid var(--line); }
   .pc-activity-row:last-child{ border-bottom:none; }
-  .pc-activity-row .dot{ width:10px; height:10px; border-radius:50%; margin-top:6px; flex-shrink:0; }
-  .pc-activity-row h3{ font-size:14.5px; margin:0 0 3px; }
+  .pc-activity-row .dot{ width:15px; height:15px; border-radius:5px; margin-top:3px; flex-shrink:0; }
+  .pc-activity-row h3{ font-family:'Fredoka',sans-serif; font-weight:600; font-size:15.5px; margin:0 0 3px; }
   .pc-activity-row p{ font-size:13px; color:var(--ink-soft); margin:0; }
 
   .pc-card{
     background:var(--bg-raised); border:1px solid var(--line); border-radius:var(--radius);
-    padding:16px; margin-bottom:12px; box-shadow:var(--shadow);
+    margin-bottom:14px; box-shadow:var(--shadow); overflow:hidden;
   }
+  .pc-card-plain{ padding:17px 18px; }
   .pc-tag{
     display:inline-flex; align-items:center; gap:6px;
-    font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:600;
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:700;
     text-transform:uppercase; letter-spacing:0.06em;
-    padding:4px 9px; border-radius:6px; margin-bottom:9px;
+    padding:5px 11px; border-radius:999px; margin-bottom:10px;
   }
-  .pc-card h3{ font-size:16.5px; margin:0 0 6px; }
+  .pc-card h3{ font-family:'Fredoka',sans-serif; font-weight:600; font-size:18px; margin:0 0 6px; text-wrap:balance; }
   .pc-meta{ font-size:13.5px; color:var(--ink-soft); margin:2px 0; display:flex; gap:7px; }
   .pc-meta .k{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); min-width:52px; padding-top:1px; }
   .pc-cta{
     display:inline-flex; align-items:center; gap:6px;
     margin-top:11px; font-size:13.5px; font-weight:600;
-    color:#fff; background:var(--ink); padding:9px 14px; border-radius:9px;
+    color:#fff; background:var(--desk); padding:10px 15px; border-radius:var(--radius-sm);
     text-decoration:none;
   }
-  .pc-cta:hover{ background:var(--desk); }
+  .pc-cta:hover{ background:var(--brand-1-dark); }
   .pc-cta.ghost{ background:transparent; color:var(--ink); border:1px solid var(--line); }
   .pc-cta.ghost:hover{ border-color:var(--desk); color:var(--desk); background:transparent; }
 
@@ -147,13 +174,13 @@
 
   .pc-comune-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .pc-comune-btn{
-    text-align:left; background:var(--bg-raised); border:1px solid var(--line); border-radius:12px;
+    text-align:left; background:var(--bg-raised); border:1px solid var(--line); border-radius:var(--radius-sm);
     padding:12px 13px; cursor:pointer; font-family:'IBM Plex Sans',sans-serif;
   }
   .pc-comune-btn:hover{ border-color:var(--desk); }
   .pc-comune-btn .nm{ font-weight:600; font-size:14px; display:block; }
   .pc-comune-btn .pv{ font-size:11.5px; color:var(--ink-soft); }
-  .pc-comune-btn .dsk{ display:inline-block; margin-top:6px; font-size:10.5px; font-weight:600; color:var(--desk); background:var(--desk-bg); padding:2px 8px; border-radius:999px; }
+  .pc-comune-btn .dsk{ display:inline-block; margin-top:7px; font-size:10.5px; font-weight:700; color:var(--desk-text); background:var(--desk); padding:3px 9px; border-radius:999px; }
   .pc-province-h{ font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft); margin:22px 0 8px; }
   .pc-province-h:first-child{ margin-top:0; }
 
@@ -185,10 +212,10 @@
   .pc-row2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .pc-btn{
     font-family:'IBM Plex Sans',sans-serif; font-weight:600; font-size:14px;
-    padding:10px 16px; border-radius:9px; border:none; cursor:pointer;
-    background:var(--ink); color:#fff;
+    padding:10px 16px; border-radius:var(--radius-sm); border:none; cursor:pointer;
+    background:var(--desk); color:#fff;
   }
-  .pc-btn:hover{ background:var(--desk); }
+  .pc-btn:hover{ background:var(--brand-1-dark); }
   .pc-btn.danger{ background:transparent; color:var(--jobday); border:1px solid var(--jobday); padding:5px 10px; font-size:12px; }
   .pc-btn.ghost{ background:transparent; color:var(--ink-soft); border:1px solid var(--line); }
   .pc-btn.ghost:hover{ background:var(--bg); color:var(--ink); }
@@ -226,8 +253,12 @@
   <!-- HOME -->
   <div class="pc-view active" id="view-home">
     <div class="pc-hero">
-      <p>Orientamento gratuito alla formazione e al lavoro in 15 Comuni di Puglia. Scegli cosa ti serve, trova l'attività più vicina a te.</p>
-      <p class="pc-scope-note">Qui trovi solo le attività della rete Punti Cardinali For Work, sostenute da Programma Sviluppo.</p>
+      <div class="pc-hero-band">
+        <p class="pc-hero-kicker">Rete Punti Cardinali For Work</p>
+        <h2 class="pc-hero-title">Orientamento gratuito alla formazione e al lavoro</h2>
+        <p class="pc-hero-sub">In 15 Comuni di Puglia. Scegli cosa ti serve, trova l'attività più vicina a te.</p>
+        <p class="pc-scope-note">Solo attività sostenute da Programma Sviluppo</p>
+      </div>
     </div>
     <div class="pc-compass-wrap">
       <svg class="pc-compass" viewBox="0 0 320 320" role="img" aria-label="Naviga per tipo di attività">
@@ -261,10 +292,10 @@
     <div class="pc-timetable" id="pcActivityList"></div>
 
     <div class="pc-section-title"><h2>Non sai da dove iniziare?</h2></div>
-    <div class="pc-card">
+    <div class="pc-card"><div class="pc-card-plain">
       <p style="margin:0 0 10px;font-size:14px;color:var(--ink-soft)">Parla gratuitamente con un orientatore: ti aiuta a capire di cosa hai bisogno e a quale attività indirizzarti.</p>
       <a class="pc-cta" href="https://bit.ly/4eoWdcs?r=qr" target="_blank" rel="noopener">Prenota un colloquio gratuito →</a>
-    </div>
+    </div></div>
   </div>
 
   <!-- CALENDARIO -->
@@ -446,15 +477,15 @@
   };
 
   const CATS = {
-    desk:       { label:"Orientation Desk",  color:"var(--desk)",       bg:"var(--desk-bg)",
+    desk:       { label:"Orientation Desk",  color:"var(--desk)",       bg:"var(--desk-bg)",       text:"var(--desk-text)",
                   descr:"Sportelli gratuiti di orientamento alla formazione e al lavoro con professionisti specializzati." },
-    lab:        { label:"Orientation Lab",   color:"var(--lab)",        bg:"var(--lab-bg)",
+    lab:        { label:"Orientation Lab",   color:"var(--lab)",        bg:"var(--lab-bg)",        text:"var(--lab-text)",
                   descr:"Laboratori con specialisti della formazione che ti aiutano a migliorare il tuo CV e a scoprire nuove possibilità formative e lavorative." },
-    jobday:     { label:"Job Day",           color:"var(--jobday)",     bg:"var(--jobday-bg)",
+    jobday:     { label:"Job Day",           color:"var(--jobday)",     bg:"var(--jobday-bg)",     text:"var(--jobday-text)",
                   descr:"Giornate di recruiting: sostieni colloqui di lavoro con le aziende del tuo territorio." },
-    donna:      { label:"Puglia Donna Partecipa", color:"var(--donna)", bg:"var(--donna-bg)",
+    donna:      { label:"Puglia Donna Partecipa", color:"var(--donna)", bg:"var(--donna-bg)",      text:"var(--donna-text)",
                   descr:"Iniziativa per l'empowerment femminile: favorisce la partecipazione attiva delle donne alla vita del territorio." },
-    attrattiva: { label:"Puglia Attrattiva #mareAsinistra", color:"var(--attrattiva)", bg:"var(--attrattiva-bg)",
+    attrattiva: { label:"Puglia Attrattiva #mareAsinistra", color:"var(--attrattiva)", bg:"var(--attrattiva-bg)", text:"var(--attrattiva-text)",
                   descr:"Attività fuori dal Comune di riferimento, con l'obiettivo di rafforzare l'attrattività del territorio." }
   };
   const FASCE = {
@@ -520,7 +551,7 @@
   }
   function catTag(cat){
     const c = CATS[cat] || CATS.desk;
-    return `<span class="pc-tag" style="background:${c.bg};color:${c.color}">${c.label}</span>`;
+    return `<span class="pc-tag" style="background:${c.color};color:${c.text}">${c.label}</span>`;
   }
   function escapeHtml(s){
     return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -532,7 +563,7 @@
     const partner = e.partner ? `<div class="pc-meta"><span class="k">A cura di</span><span>${escapeHtml(e.partner)}</span></div>` : '';
     const descr = e.descrizione ? `<p style="font-size:13.5px;color:var(--ink);margin:10px 0">${escapeHtml(e.descrizione)}</p>` : '';
     return `
-      <div class="pc-card">
+      <div class="pc-card"><div class="pc-card-plain">
         ${img}
         ${catTag(e.tipo)}
         <h3>${escapeHtml(e.titolo)}</h3>
@@ -543,7 +574,7 @@
         ${descr}
         ${e.note ? `<div class="pc-meta"><span class="k">Note</span><span>${escapeHtml(e.note)}</span></div>` : ''}
         <a class="pc-cta" href="${CTA_LINK}" target="_blank" rel="noopener">Prenota o candidati →</a>
-      </div>`;
+      </div></div>`;
   }
 
   // ---------- Home: attività della rete ----------
@@ -642,7 +673,7 @@
     if(info.hasDesk){
       deskEl.innerHTML = `
         <div class="pc-section-title"><h2>Orientation Desk</h2><span class="cnt">sportello fisso</span></div>
-        <div class="pc-card">
+        <div class="pc-card"><div class="pc-card-plain">
           ${catTag('desk')}
           <div class="pc-meta"><span class="k">Dove</span><span>${escapeHtml(info.sede)}</span></div>
           <div class="pc-meta"><span class="k">Quando</span><span>${escapeHtml(info.giorni)}, ${escapeHtml(info.orari)}</span></div>
@@ -650,7 +681,7 @@
             <a class="pc-cta" href="${CTA_LINK}" target="_blank" rel="noopener">Prenota un colloquio →</a>
             <a class="pc-cta ghost" href="${info.maps}" target="_blank" rel="noopener">Apri su Maps</a>
           </div>
-        </div>`;
+        </div></div>`;
     }else{
       deskEl.innerHTML = `
         <div class="pc-section-title"><h2>Orientation Desk</h2></div>
