@@ -101,6 +101,13 @@
   .pc-chip .sw{ width:9px; height:9px; border-radius:50%; }
   .pc-chip.active{ border-color:currentColor; }
 
+  .pc-scope-note{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--ink-soft); margin:12px auto 0; max-width:420px; }
+  .pc-activity-row{ display:flex; gap:11px; padding:13px 14px; border-bottom:1px solid var(--line); }
+  .pc-activity-row:last-child{ border-bottom:none; }
+  .pc-activity-row .dot{ width:10px; height:10px; border-radius:50%; margin-top:6px; flex-shrink:0; }
+  .pc-activity-row h3{ font-size:14.5px; margin:0 0 3px; }
+  .pc-activity-row p{ font-size:13px; color:var(--ink-soft); margin:0; }
+
   .pc-card{
     background:var(--bg-raised); border:1px solid var(--line); border-radius:var(--radius);
     padding:16px; margin-bottom:12px; box-shadow:var(--shadow);
@@ -220,6 +227,7 @@
   <div class="pc-view active" id="view-home">
     <div class="pc-hero">
       <p>Orientamento gratuito alla formazione e al lavoro in 15 Comuni di Puglia. Scegli cosa ti serve, trova l'attività più vicina a te.</p>
+      <p class="pc-scope-note">Qui trovi solo le attività della rete Punti Cardinali For Work, sostenute da Programma Sviluppo.</p>
     </div>
     <div class="pc-compass-wrap">
       <svg class="pc-compass" viewBox="0 0 320 320" role="img" aria-label="Naviga per tipo di attività">
@@ -243,19 +251,14 @@
           <circle class="dot" cx="86" cy="256" r="7" fill="var(--donna)"/>
           <text class="label" x="86" y="280" text-anchor="middle">DONNA</text>
         </g>
-        <g class="pc-point" data-cat="attrattiva" tabindex="0" role="button" aria-label="Puglia Attrattiva mareAsinistra">
+        <g class="pc-point" data-cat="attrattiva" tabindex="0" role="button" aria-label="Puglia Attrattiva #mareAsinistra">
           <circle class="dot" cx="42" cy="115" r="7" fill="var(--attrattiva)"/>
           <text class="label" x="42" y="102" text-anchor="middle">TERRITORIO</text>
         </g>
       </svg>
     </div>
-    <div class="pc-legend">
-      <span class="pc-chip" style="color:var(--desk)"><span class="sw" style="background:var(--desk)"></span>Orientation Desk</span>
-      <span class="pc-chip" style="color:var(--lab)"><span class="sw" style="background:var(--lab)"></span>Orientation Lab</span>
-      <span class="pc-chip" style="color:var(--jobday)"><span class="sw" style="background:var(--jobday)"></span>Job Day</span>
-      <span class="pc-chip" style="color:var(--donna)"><span class="sw" style="background:var(--donna)"></span>Puglia Donna Partecipa</span>
-      <span class="pc-chip" style="color:var(--attrattiva)"><span class="sw" style="background:var(--attrattiva)"></span>Puglia Attrattiva</span>
-    </div>
+    <div class="pc-section-title" style="margin-top:24px"><h2>Le attività della rete</h2></div>
+    <div class="pc-timetable" id="pcActivityList"></div>
 
     <div class="pc-section-title"><h2>Non sai da dove iniziare?</h2></div>
     <div class="pc-card">
@@ -345,7 +348,7 @@
               <option value="lab">Orientation Lab</option>
               <option value="jobday" selected>Job Day</option>
               <option value="donna">Puglia Donna Partecipa</option>
-              <option value="attrattiva">Puglia Attrattiva – mareAsinistra</option>
+              <option value="attrattiva">Puglia Attrattiva #mareAsinistra</option>
             </select>
           </div>
           <div class="pc-field">
@@ -443,11 +446,16 @@
   };
 
   const CATS = {
-    desk:       { label:"Orientation Desk",  color:"var(--desk)",       bg:"var(--desk-bg)" },
-    lab:        { label:"Orientation Lab",   color:"var(--lab)",        bg:"var(--lab-bg)" },
-    jobday:     { label:"Job Day",           color:"var(--jobday)",     bg:"var(--jobday-bg)" },
-    donna:      { label:"Puglia Donna Partecipa", color:"var(--donna)", bg:"var(--donna-bg)" },
-    attrattiva: { label:"Puglia Attrattiva – mareAsinistra", color:"var(--attrattiva)", bg:"var(--attrattiva-bg)" }
+    desk:       { label:"Orientation Desk",  color:"var(--desk)",       bg:"var(--desk-bg)",
+                  descr:"Sportelli gratuiti di orientamento alla formazione e al lavoro con professionisti specializzati." },
+    lab:        { label:"Orientation Lab",   color:"var(--lab)",        bg:"var(--lab-bg)",
+                  descr:"Laboratori con specialisti della formazione che ti aiutano a migliorare il tuo CV e a scoprire nuove possibilità formative e lavorative." },
+    jobday:     { label:"Job Day",           color:"var(--jobday)",     bg:"var(--jobday-bg)",
+                  descr:"Giornate di recruiting: sostieni colloqui di lavoro con le aziende del tuo territorio." },
+    donna:      { label:"Puglia Donna Partecipa", color:"var(--donna)", bg:"var(--donna-bg)",
+                  descr:"Iniziativa per l'empowerment femminile: favorisce la partecipazione attiva delle donne alla vita del territorio." },
+    attrattiva: { label:"Puglia Attrattiva #mareAsinistra", color:"var(--attrattiva)", bg:"var(--attrattiva-bg)",
+                  descr:"Attività fuori dal Comune di riferimento, con l'obiettivo di rafforzare l'attrattività del territorio." }
   };
   const FASCE = {
     mattina:    { label:"Mattina" },
@@ -536,6 +544,18 @@
         ${e.note ? `<div class="pc-meta"><span class="k">Note</span><span>${escapeHtml(e.note)}</span></div>` : ''}
         <a class="pc-cta" href="${CTA_LINK}" target="_blank" rel="noopener">Prenota o candidati →</a>
       </div>`;
+  }
+
+  // ---------- Home: attività della rete ----------
+  function renderActivityList(){
+    const el = document.getElementById('pcActivityList');
+    el.innerHTML = Object.keys(CATS).map(k=>{
+      const c = CATS[k];
+      return `<div class="pc-activity-row">
+        <span class="dot" style="background:${c.color}"></span>
+        <div><h3>${escapeHtml(c.label)}</h3><p>${escapeHtml(c.descr)}</p></div>
+      </div>`;
+    }).join('');
   }
 
   // ---------- Calendario ----------
@@ -842,6 +862,7 @@
 
   // ---------- Init ----------
   async function init(){
+    renderActivityList();
     renderComuniGrid();
     renderCalFilters();
     await loadEvents();
